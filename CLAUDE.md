@@ -23,3 +23,29 @@ The idea is to provide an AI assistent via a harness. It should include all of t
     - be able to search the internet
     - do commands (dangerous ones need review and permission)
     - all sensible features of claude code and pi (if you don't extend pi)
+
+
+---
+
+# Notes on the implementation (added by Claude)
+
+Everything above is the original brief. See README.md for use and layout.
+
+Decisions:
+- It extends pi, as a pi package plus the `bin/roxy` launcher with its own agent folder. Never write to `~/.pi`.
+- The character card is Markdown (`persona/roxy.md`), based on the user's SillyTavern card, as tutor and friend, not romantic.
+- Lorebooks stay in SillyTavern's JSON format and are swappable. They are looked up with a tool, not injected by keyword.
+- Other projects that are used directly go in `extern/` as git submodules.
+
+Safety rules to keep when changing `extensions/roxy`:
+- The gate fails closed. `config/settings.json` starts with read-only tools only, and the gate switches on bash, edit and write.
+- Only commands that `commands.ts` fully understands may run without asking. When unsure, it asks.
+- A new tool asks for permission unless it is added to `HARMLESS_TOOLS` in `gate.ts`.
+- Judge what a call reaches, not just the path it names: searches and wildcards can touch private files too.
+- Run `npm test` after every change there.
+
+Status:
+- [x] Launcher, theme, persona, lorebooks, permission gate, sandbox
+- [ ] Avatar: tiny (about 16-20 columns), from `extern/roxytty/roxyanim.aseprite`, with a new fail animation
+- [ ] Internet search (SearXNG in Docker plus page fetching) and screenshots (`grim`)
+- [ ] Plan mode, todos, subagents

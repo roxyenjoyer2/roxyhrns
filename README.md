@@ -1,0 +1,59 @@
+# roxyhrns
+
+An AI assistant for the terminal with Roxy Migurdia as your tutor. It extends [pi](https://pi.dev) and runs on local models through llama-swap.
+
+## Start
+
+```bash
+git clone --recurse-submodules <this repository>   # or, in an existing clone: git submodule update --init
+ln -s "$PWD/bin/roxy" ~/.local/bin/roxy            # once
+roxy                                               # in any project folder
+```
+
+`roxy` takes the same options as `pi`, for example `roxy --continue`. It keeps its own settings and sessions in `~/.local/share/roxyhrns`, so your normal `pi` is not affected.
+
+Needs: pi, bubblewrap (`bwrap`), and llama-swap on `127.0.0.1:9292`. Models are listed in `config/models.json`.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `/lore` | Choose which lorebooks she uses |
+| `/permissions` | See what she may do without asking, or take it back |
+| `/persona` | Switch her personality off and on |
+| `!command` | Run a command yourself, without the gate or the sandbox |
+
+Everything else, such as `/model`, `/resume`, `/tree` and `/compact`, comes from pi.
+
+## Safety
+
+| What she wants to do | What happens |
+|---|---|
+| Read or search ordinary files | Runs at once. Matches in private files are left out of searches |
+| Run a command known to be read-only | Runs at once in a read-only sandbox without network |
+| Run anything else, edit or write | You see it first and decide |
+| Something dangerous, such as `rm`, `sudo` or `git push` | Same, with a warning, and "No" is preselected |
+| Touch private files, such as keys or `.env` | Always asks |
+| Delete your home or a system folder, or format a disk | Refused |
+
+Approved commands run in a sandbox too, unless you pick full access. There they can write only to the project folder, temporary space and download caches, and can't see your keys, the desktop, Docker or other programs. They can use the network.
+
+The sandbox is there to contain mistakes. It is not a guarantee against a determined attacker, so do read what you approve.
+
+## Make it yours
+
+- **Personality:** `persona/roxy.md`. Changes apply from the next message.
+- **Lorebooks:** put any SillyTavern lorebook, or a character card with one inside, in `~/.local/share/roxyhrns/lorebooks`, then pick it with `/lore`. No conversion needed.
+- **Colours:** `themes/roxy.json`.
+
+## Layout
+
+```
+bin/roxy              launcher
+config/               models and first-start settings
+extensions/roxy/      gate, sandbox, persona, lorebooks, look
+extern/               other projects, as git submodules
+lorebooks/            lorebooks that ship with roxyhrns
+persona/, themes/     character card and colours
+test/                 npm test
+```
