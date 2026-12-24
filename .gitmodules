@@ -1,0 +1,3 @@
+[submodule "extern/roxytty"]
+	path = extern/roxytty
+	url = https://github.com/roxyenjoyer2/roxytty.git
