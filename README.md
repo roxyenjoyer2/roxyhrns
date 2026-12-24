@@ -62,13 +62,14 @@ The sandbox is there to contain mistakes. It is not a guarantee against a determ
 - **Personality:** `persona/roxy.md`. Changes apply from the next message.
 - **Lorebooks:** put any SillyTavern lorebook, or a character card with one inside, in `~/.local/share/roxyhrns/lorebooks`, then pick it with `/lore`. No conversion needed.
 - **Colours:** `themes/roxy.json`.
+- **Keys:** `~/.local/share/roxyhrns/agent/keybindings.json`, then `/reload`. Ctrl+Backspace deletes a word; `/hotkeys` lists the rest.
 - **Avatar:** edit `avatar/roxy.aseprite`, then run `avatar/build.sh`. The tags are the animations: `idle`, `cast`, `ask`, `success`, `fail` and `sleep`. She needs a terminal of at least 30 rows; below that you get one line of text instead.
 
 ## Layout
 
 ```
 bin/roxy              launcher
-config/               models and first-start settings
+config/               models, first-start settings and keys
 extensions/roxy/      gate, sandbox, persona, lorebooks, web, screen, avatar, look, battery warning
 avatar/               the little Roxy: sprite, exporter and exported frames
 extern/               other projects, as git submodules

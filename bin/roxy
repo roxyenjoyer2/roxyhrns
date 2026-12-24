@@ -12,8 +12,10 @@ if ! command -v pi >/dev/null; then
 fi
 
 mkdir -p "$agent" "$home/lorebooks"
-# Settings are copied once, because pi saves your choices there. Models always follow the repository.
-[ -e "$agent/settings.json" ] || cp "$root/config/settings.json" "$agent/settings.json"
+# Settings and keys are copied once, so you can change them there. Models always follow the repository.
+for file in settings.json keybindings.json; do
+	[ -e "$agent/$file" ] || cp "$root/config/$file" "$agent/$file"
+done
 ln -sfn "$root/config/models.json" "$agent/models.json"
 
 case "${1:-}" in

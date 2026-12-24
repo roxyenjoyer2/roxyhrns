@@ -1,8 +1,8 @@
 /** Lets Roxy look at the screen. Always asks, and the user picks what she sees. */
-import { execFile } from "node:child_process";
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 import { type Gate, NO, NO_BECAUSE, visible } from "./gate.ts";
+import { run } from "./run.ts";
 
 const TOOL = "see_screen";
 /** Wide enough to read normal text, small enough for the model. */
@@ -17,12 +17,6 @@ interface Screen {
 	height: number;
 }
 type View = { kind: "screen"; screen?: Screen; delay: number } | { kind: "area" };
-
-function run(program: string, args: string[], signal?: AbortSignal): Promise<Buffer> {
-	return new Promise((resolve, reject) => {
-		execFile(program, args, { encoding: "buffer", maxBuffer: 64 * 1024 * 1024, signal }, (error, stdout) => (error ? reject(error) : resolve(stdout)));
-	});
-}
 
 async function screens(): Promise<Screen[]> {
 	try {
@@ -65,18 +59,21 @@ export function installScreen(pi: ExtensionAPI, gate: Gate) {
 		description: "Look at the user's screen through a screenshot. Only when the user asks about something they see there. The user chooses what is shown.",
 		promptSnippet: "Look at the user's screen, when asked",
 		parameters: Type.Object({ looking_for: Type.String({ description: "What you want to see, in a few words for the user" }) }),
-		async execute(id, _params, signal) {
+		async execute(id, _params, signal, _onUpdate, ctx) {
 			const view = chosen.get(id);
 			chosen.delete(id);
 			if (!view) throw new Error("The user has not approved this, so nothing was captured.");
 			const args: string[] = [];
 			let what = "the user's screen";
 			if (view.kind === "area") {
+				ctx.ui.notify("Drag over the area you want to show me. Esc cancels.", "info");
 				let area: string;
 				try {
 					area = (await run("slurp", ["-f", "%x,%y %wx%h"], signal)).toString().trim();
-				} catch {
-					throw new Error("The user cancelled the selection. Nothing was captured.");
+				} catch (error) {
+					const why = error instanceof Error ? error.message : String(error);
+					if (signal?.aborted || why.includes("selection cancelled")) throw new Error("The user cancelled the selection. Nothing was captured.");
+					throw new Error(`Selecting an area did not work, so nothing was captured: ${why.trim()}`);
 				}
 				const width = Number(area.match(/ (\d+)x/)?.[1] ?? MAX_WIDTH);
 				const sharpest = Math.max(1, ...(await screens()).map((s) => s.scale));

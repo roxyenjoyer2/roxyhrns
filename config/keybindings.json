@@ -1,0 +1,4 @@
+{
+	"$schema": "https://pi.dev/schemas/keybindings.schema.json",
+	"tui.editor.deleteWordBackward": ["ctrl+backspace", "ctrl+w", "alt+backspace"]
+}
