@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Starts pi as Roxy, with its own settings and sessions. Your normal pi is not touched.
+set -euo pipefail
+
+root=$(dirname "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")")
+home=${ROXY_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/roxyhrns}
+agent=$home/agent
+
+if ! command -v pi >/dev/null; then
+	echo "roxy: pi is not installed. See https://pi.dev" >&2
+	exit 1
+fi
+
+mkdir -p "$agent" "$home/lorebooks"
+# Settings are copied once, because pi saves your choices there. Models always follow the repository.
+[ -e "$agent/settings.json" ] || cp "$root/config/settings.json" "$agent/settings.json"
+ln -sfn "$root/config/models.json" "$agent/models.json"
+
+case "${1:-}" in
+	update)
+		echo "roxy: update pi itself with: pi update" >&2
+		exit 1
+		;;
+	install | remove | uninstall | list | config | auth | mcp)
+		exec pi --agent-dir "$agent" "$@"
+		;;
+esac
+exec pi --agent-dir "$agent" --extension "$root" "$@"

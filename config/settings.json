@@ -1,0 +1,14 @@
+{
+	"theme": "roxy",
+	"quietStartup": "header",
+	"defaultProvider": "llama-swap",
+	"defaultModel": "gemma4-26b-moe-64k",
+	"defaultThinkingLevel": "medium",
+	"hideThinkingBlock": true,
+	"defaultTools": ["read", "grep", "find", "ls"],
+	"compaction": {
+		"modelOverrides": {
+			"llama-swap/gemma4-26b-moe": { "reserveTokens": 9000, "keepRecentTokens": 8000 }
+		}
+	}
+}

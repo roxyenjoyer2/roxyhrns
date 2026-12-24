@@ -1,0 +1,19 @@
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { type ExtensionAPI, getAgentDir } from "@earendil-works/pi-coding-agent";
+import { installGate } from "./gate.ts";
+import { installLook } from "./look.ts";
+import { installLore } from "./lore.ts";
+import { realPath } from "./paths.ts";
+import { installPersona } from "./persona.ts";
+
+const root = realPath(join(dirname(fileURLToPath(import.meta.url)), "..", ".."));
+
+export default function (pi: ExtensionAPI) {
+	const gate = installGate(pi, root);
+	installPersona(pi, join(root, "persona", "roxy.md"), gate.rules);
+	installLook(pi);
+	// The launcher keeps pi's folder at <home>/agent. Personal things live beside it.
+	const home = dirname(getAgentDir());
+	installLore(pi, [join(root, "lorebooks"), join(home, "lorebooks")], join(home, "active-lorebooks.json"));
+}
