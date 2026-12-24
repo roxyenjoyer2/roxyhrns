@@ -22,13 +22,27 @@ const GATED_TOOLS = ["bash", "edit", "write"];
 const HARMLESS_TOOLS = new Set(["lore"]);
 const PREVIEW_LINES = 24;
 
-const YES = "Yes";
+export const YES = "Yes";
 const YES_SANDBOX = "Yes, in the sandbox";
 const YES_OPEN = "Yes, with full access to the computer";
-const YES_ALWAYS = "Yes, and don't ask again for this this session";
-const NO = "No";
-const NO_BECAUSE = "No, and tell her what to do instead";
+const YES_ALWAYS = "Yes, and allow this for the rest of the session";
+export const NO = "No";
+export const NO_BECAUSE = "No, and tell her what to do instead";
 const SHOW_ALL = "Show me all of it first";
+
+type Rule = (id: string, input: Record<string, unknown>, ctx: ExtensionContext) => Promise<ToolCallEventResult | undefined>;
+
+export interface Gate {
+	/** What the model should know about the rules it works under. */
+	rules(cwd: string): string;
+	/** Decide about a tool with its own questions, instead of the general one. */
+	addRule(tool: string, rule: Rule): void;
+	/** Show a question. Returns the choice, or a result that blocks the call. */
+	ask(ctx: ExtensionContext, heading: string, preview: string, notes: string[], choices: string[]): Promise<string | ToolCallEventResult>;
+	/** Things the user allowed for this session. */
+	allow(what: string): void;
+	isAllowed(what: string): boolean;
+}
 
 /** Make text safe to show: a command must not be able to hide parts of itself with control codes. */
 export function visible(text: string): string {
@@ -51,7 +65,8 @@ function describeChange(tool: string, input: Record<string, unknown>, path: stri
 	return before + mark("+", input.content);
 }
 
-export function installGate(pi: ExtensionAPI, harnessRoot: string) {
+export function installGate(pi: ExtensionAPI, harnessRoot: string): Gate {
+	const rules = new Map<string, Rule>();
 	const decided = new Map<string, Mode>();
 	let allowedCommands = new Set<string>();
 	let allowedOther = new Set<string>();
@@ -201,8 +216,10 @@ export function installGate(pi: ExtensionAPI, harnessRoot: string) {
 				case "find":
 				case "ls":
 					return await gateLook(event.toolName, input, ctx);
-				default:
-					return await gateUnknown(event.toolName, input, ctx);
+				default: {
+					const rule = rules.get(event.toolName);
+					return rule ? await rule(event.toolCallId, input, ctx) : await gateUnknown(event.toolName, input, ctx);
+				}
 			}
 		} catch (error) {
 			return { block: true, reason: `The safety check itself failed, so this was not run: ${error}` };
@@ -277,10 +294,13 @@ export function installGate(pi: ExtensionAPI, harnessRoot: string) {
 	});
 
 	return {
-		/** What the model should know about the rules it works under. */
-		rules: (cwd: string) =>
+		ask,
+		addRule: (tool, rule) => void rules.set(tool, rule),
+		allow: (what) => void allowedOther.add(what),
+		isAllowed: (what) => allowedOther.has(what),
+		rules: (cwd) =>
 			[
-				"Read-only commands run at once. Other commands, edits and writes are shown to the user, who decides. Just call the tool: the harness asks, so never ask for permission in text first.",
+				"Read-only commands run at once. Other commands, edits, writes, web searches, unknown web addresses and screenshots are shown to the user, who decides. Just call the tool: the harness asks, so never ask for permission in text first.",
 				"If the user says no, do not look for another way to do the same thing.",
 				sandboxed
 					? `Commands run in a sandbox: they can write only to ${workspaceFor(cwd) ?? "nowhere in this folder"} and to $TMPDIR, and cannot see other programs, the desktop, keys or passwords. If one fails because of that ("Read-only file system", a missing socket or an empty folder), say so and suggest running it with full access.`

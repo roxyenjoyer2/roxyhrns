@@ -40,12 +40,15 @@ Decisions:
 Safety rules to keep when changing `extensions/roxy`:
 - The gate fails closed. `config/settings.json` starts with read-only tools only, and the gate switches on bash, edit and write.
 - Only commands that `commands.ts` fully understands may run without asking. When unsure, it asks.
-- A new tool asks for permission unless it is added to `HARMLESS_TOOLS` in `gate.ts`.
+- A new tool asks for permission unless it is added to `HARMLESS_TOOLS` in `gate.ts`. Tools with their own questions use `gate.addRule`.
+- `web_fetch` only opens addresses from the user or a search without asking, because a made-up address can carry private data out. It never opens local addresses.
+- Every screenshot asks. Never add an "always" choice. Test with a fake `grim`, not the real desktop.
 - Judge what a call reaches, not just the path it names: searches and wildcards can touch private files too.
 - Run `npm test` after every change there.
 
 Status:
 - [x] Launcher, theme, persona, lorebooks, permission gate, sandbox
 - [x] Avatar: 24x20 pixels, drawn after the official character sheet, without her robe (black hat, white jacket). `extern/roxytty/roxyanim.aseprite` is too detailed to shrink
-- [ ] Internet search (SearXNG in Docker plus page fetching) and screenshots (`grim`)
+- [x] Internet search (SearXNG in Docker, `services/searxng`), page fetching and screenshots (`grim`)
+- [x] Warning while the laptop is not plugged in
 - [ ] Plan mode, todos, subagents

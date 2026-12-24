@@ -1,0 +1,13 @@
+# SearXNG for roxyhrns. Everything not set here uses SearXNG's defaults.
+use_default_settings: true
+general:
+  instance_name: roxyhrns
+  enable_metrics: false
+search:
+  # Roxy reads JSON. HTML lets you use the page in a browser too.
+  formats: [html, json]
+server:
+  # Only this computer can reach it, so there is nobody to rate-limit.
+  limiter: false
+  public_instance: false
+  method: GET

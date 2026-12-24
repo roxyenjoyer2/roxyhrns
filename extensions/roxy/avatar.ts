@@ -43,6 +43,12 @@ function describeTool(name: string, args: Record<string, unknown> = {}): string 
 			return `Looking in ${first(args.path ?? "this folder")}`;
 		case "lore":
 			return `Remembering ${first(args.topic)}`;
+		case "web_search":
+			return `Searching the web for ${first(args.query)}`;
+		case "web_fetch":
+			return `Reading ${first(args.url)}`;
+		case "see_screen":
+			return "Looking at your screen";
 		default:
 			return `Using ${visible(name)}`;
 	}

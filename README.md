@@ -14,6 +14,18 @@ roxy                                               # in any project folder
 
 Needs: pi, bubblewrap (`bwrap`), and llama-swap on `127.0.0.1:9292`. Models are listed in `config/models.json`.
 
+For web search, also Docker. For screenshots, `grim` and `slurp` (Wayland).
+
+If the laptop runs on battery, a warning stays at the bottom until you plug it in.
+
+## Web search
+
+```bash
+services/searxng/searxng.sh start    # once; it then starts with Docker. Also: stop, update, logs
+```
+
+This runs [SearXNG](https://docs.searxng.org), a private search engine that only this computer can reach. It passes your search words on to public search engines such as DuckDuckGo. The address is `http://127.0.0.1:8890`. To use another SearXNG, set `ROXY_SEARCH_URL`.
+
 ## Commands
 
 | Command | What it does |
@@ -35,6 +47,10 @@ Everything else, such as `/model`, `/resume`, `/tree` and `/compact`, comes from
 | Run anything else, edit or write | You see it first and decide |
 | Something dangerous, such as `rm`, `sudo` or `git push` | Same, with a warning, and "No" is preselected |
 | Touch private files, such as keys or `.env` | Always asks |
+| Search the web | Asks, showing the search words. You can allow it for the session |
+| Open a web page | Runs at once if you gave the address or a search found it, otherwise asks |
+| Open a page on this computer or your local network | Refused. A command such as `curl` can still do it, but asks first |
+| Look at your screen | Always asks. You choose the whole screen or an area |
 | Delete your home or a system folder, or format a disk | Refused |
 
 Approved commands run in a sandbox too, unless you pick full access. There they can write only to the project folder, temporary space and download caches, and can't see your keys, the desktop, Docker or other programs. They can use the network.
@@ -53,10 +69,11 @@ The sandbox is there to contain mistakes. It is not a guarantee against a determ
 ```
 bin/roxy              launcher
 config/               models and first-start settings
-extensions/roxy/      gate, sandbox, persona, lorebooks, avatar, look
+extensions/roxy/      gate, sandbox, persona, lorebooks, web, screen, avatar, look, battery warning
 avatar/               the little Roxy: sprite, exporter and exported frames
 extern/               other projects, as git submodules
 lorebooks/            lorebooks that ship with roxyhrns
 persona/, themes/     character card and colours
+services/searxng/     the search engine: start script and settings
 test/                 npm test
 ```

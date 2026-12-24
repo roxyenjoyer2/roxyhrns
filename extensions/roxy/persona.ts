@@ -11,6 +11,7 @@ export function installPersona(pi: ExtensionAPI, cardPath: string, rules: (cwd: 
 	pi.on("before_agent_start", (event, ctx) => {
 		const { sections } = event.systemPromptOptions;
 		sections.permissions = rules(ctx.cwd);
+		sections.today = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 		// Read each time, so edits to the card apply to the next message.
 		if (on) sections.persona = readFileSync(cardPath, "utf8").replaceAll("{{user}}", user).trim();
 		else delete sections.persona;
