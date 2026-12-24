@@ -2,8 +2,9 @@
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { truncateToWidth } from "@earendil-works/pi-tui";
-import { visible } from "./gate.ts";
+import { LOCKED, visible } from "./gate.ts";
 import { drawSprite, Player } from "./sprite.ts";
+import type { TodoList } from "./todo.ts";
 
 const MIN_ROWS = 30;
 const MIN_COLUMNS = 50;
@@ -43,6 +44,10 @@ function describeTool(name: string, args: Record<string, unknown> = {}): string 
 			return `Looking in ${first(args.path ?? "this folder")}`;
 		case "lore":
 			return `Remembering ${first(args.topic)}`;
+		case "todo":
+			return "Updating my list";
+		case "present_plan":
+			return "Laying out my plan";
 		case "web_search":
 			return `Searching the web for ${first(args.query)}`;
 		case "web_fetch":
@@ -54,7 +59,7 @@ function describeTool(name: string, args: Record<string, unknown> = {}): string 
 	}
 }
 
-export function installAvatar(pi: ExtensionAPI, framesPath: string, offFile: string) {
+export function installAvatar(pi: ExtensionAPI, framesPath: string, offFile: string, list: TodoList) {
 	const drawn = drawSprite(JSON.parse(readFileSync(framesPath, "utf8")));
 	let player: Player | undefined;
 	let bedtime: NodeJS.Timeout | undefined;
@@ -80,7 +85,11 @@ export function installAvatar(pi: ExtensionAPI, framesPath: string, offFile: str
 		clearTimeout(bedtime);
 		player = undefined;
 		if (ctx.mode !== "tui") return;
-		ctx.ui.setWidget("roxy", undefined);
+		// Without her, the todo list still has to go somewhere.
+		ctx.ui.setWidget("roxy", (tui, theme) => ({
+			render: (width) => list.draw(theme, width - 2, tui.terminal.rows < MIN_ROWS ? 1 : 8).map((line) => ` ${line}`),
+			invalidate() {},
+		}));
 		ctx.ui.setWorkingVisible(true);
 	}
 
@@ -98,8 +107,13 @@ export function installAvatar(pi: ExtensionAPI, framesPath: string, offFile: str
 					const text = mine.name === "cast" ? doing : SAYS[mine.name];
 					const tone = { ask: "warning", success: "success", fail: "error", cast: "accent" } as const;
 					const said = theme.fg(tone[mine.name as keyof typeof tone] ?? "muted", text);
-					if (tui.terminal.rows < MIN_ROWS || width < MIN_COLUMNS) return [truncateToWidth(` ✦ ${said}`, width)];
-					return mine.lines.map((line, i, all) => (i === all.length >> 1 ? truncateToWidth(` ${line}  ${said}`, width) : ` ${line}`));
+					if (tui.terminal.rows < MIN_ROWS || width < MIN_COLUMNS)
+						return [` ✦ ${said}`, ...list.draw(theme, width - 3, 1).map((line) => `   ${line}`)].map((line) => truncateToWidth(line, width));
+					const picture = mine.lines;
+					const todos = list.draw(theme, width, picture.length - 2);
+					const beside = todos.length ? [said, "", ...todos] : [said];
+					const from = todos.length ? (picture.length - beside.length) >> 1 : picture.length >> 1;
+					return picture.map((line, i) => (beside[i - from] ? truncateToWidth(` ${line}  ${beside[i - from]}`, width) : ` ${line}`));
 				},
 				invalidate() {},
 				dispose: () => mine.stop(),
@@ -121,7 +135,7 @@ export function installAvatar(pi: ExtensionAPI, framesPath: string, offFile: str
 	pi.on("tool_execution_end", (event) => {
 		// Being told no is an answer, not a mishap.
 		const text = event.result?.content?.[0]?.text;
-		if (event.isError && typeof text === "string" && text.startsWith("The user said no")) return;
+		if (event.isError && typeof text === "string" && (text.startsWith("The user said no") || text.startsWith(LOCKED))) return;
 		toolWorked = !event.isError;
 		if (event.isError) player?.once("fail");
 	});

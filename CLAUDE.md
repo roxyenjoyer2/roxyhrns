@@ -34,6 +34,7 @@ Everything above is the original brief. See README.md for use and layout.
 Decisions:
 - It extends pi, as a pi package plus the `bin/roxy` launcher with its own agent folder. Never write to `~/.pi`.
 - The character card is Markdown (`persona/roxy.md`), based on the user's SillyTavern card, as a close friend and tutor, not romantic.
+- What changes during a session (plan mode, todo list) goes into messages, not the system prompt or the tool list. Changing those makes llama.cpp read the whole conversation again.
 - Lorebooks stay in SillyTavern's JSON format and are swappable. They are looked up with a tool, not injected by keyword.
 - Other projects that are used directly go in `extern/` as git submodules.
 
@@ -44,11 +45,14 @@ Safety rules to keep when changing `extensions/roxy`:
 - `web_fetch` only opens addresses from the user or a search without asking, because a made-up address can carry private data out. It never opens local addresses.
 - Every screenshot asks. Never add an "always" choice. Test with a fake `grim`, not the real desktop.
 - Judge what a call reaches, not just the path it names: searches and wildcards can touch private files too.
-- Run `npm test` after every change there.
+- Plan mode is enforced in the gate (`gate.lockChanges`). The messages to the model only explain it. A new tool that can change something must be refused while locked.
+- Live tests with another model than the one the user is using push it out of the GPU. Check for an open `roxy` first.
+- Run `npm test` after every change there. `test/gate.test.ts` runs the real gate against a stand-in for pi (`test/with-pi.ts`).
 
 Status:
 - [x] Launcher, theme, persona, lorebooks, permission gate, sandbox
 - [x] Avatar: 24x20 pixels, drawn after the official character sheet, without her robe (black hat, white jacket). `extern/roxytty/roxyanim.aseprite` is too detailed to shrink
 - [x] Internet search (SearXNG in Docker, `services/searxng`), page fetching and screenshots (`grim`)
 - [x] Warning while the laptop is not plugged in
-- [ ] Plan mode, todos, subagents
+- [x] Plan mode and todo list
+- [ ] Subagents (they would share the one GPU)

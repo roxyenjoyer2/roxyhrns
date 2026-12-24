@@ -13,7 +13,7 @@ export function installLook(pi: ExtensionAPI) {
 					"",
 					` ${theme.fg("warning", "✦")} ${theme.bold(theme.fg("accent", "roxyhrns"))}`,
 					` ${theme.fg("muted", "Roxy Migurdia, at your service. What are we studying today?")}`,
-					` ${theme.fg("dim", "/ commands · ! run a command yourself · /lore · /permissions · /persona · /avatar · Esc interrupt")}`,
+					` ${theme.fg("dim", "/ commands · /plan · /todos · /lore · /permissions · ! run a command yourself · Esc interrupt")}`,
 					"",
 				].map((line) => truncateToWidth(line, width)),
 			invalidate() {},

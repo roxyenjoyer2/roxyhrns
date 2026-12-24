@@ -19,7 +19,7 @@ import { type Mode, sandboxCommand, sandboxEnv, sandboxWorks } from "./sandbox.t
 
 const GATED_TOOLS = ["bash", "edit", "write"];
 /** Roxy's own tools that only read what they were made to read. */
-const HARMLESS_TOOLS = new Set(["lore"]);
+const HARMLESS_TOOLS = new Set(["lore", "todo"]);
 const PREVIEW_LINES = 24;
 
 export const YES = "Yes";
@@ -29,6 +29,7 @@ const YES_ALWAYS = "Yes, and allow this for the rest of the session";
 export const NO = "No";
 export const NO_BECAUSE = "No, and tell her what to do instead";
 const SHOW_ALL = "Show me all of it first";
+export const LOCKED = "Plan mode is on, so nothing may be changed yet.";
 
 type Rule = (id: string, input: Record<string, unknown>, ctx: ExtensionContext) => Promise<ToolCallEventResult | undefined>;
 
@@ -42,6 +43,11 @@ export interface Gate {
 	/** Things the user allowed for this session. */
 	allow(what: string): void;
 	isAllowed(what: string): boolean;
+	/** While locked, only looking is possible. Not even earlier permissions count. */
+	lockChanges(on: boolean): void;
+	/** The choice that allows all edits in the project, if this folder is narrow enough for that. */
+	editsChoice(cwd: string): string | undefined;
+	allowEdits(cwd: string): void;
 }
 
 /** Make text safe to show: a command must not be able to hide parts of itself with control codes. */
@@ -73,11 +79,20 @@ export function installGate(pi: ExtensionAPI, harnessRoot: string): Gate {
 	let editsAllowedIn: string | undefined;
 	let scratch: string | undefined;
 	let sandboxed = false;
+	let locked = false;
 
 	const forget = () => {
 		allowedCommands = new Set();
 		allowedOther = new Set();
 		editsAllowedIn = undefined;
+	};
+	const refuseLocked = (what: string) => ({
+		block: true,
+		reason: `${LOCKED} ${what} Don't look for a way around this. Go on looking, or present your plan.`,
+	});
+	const editsChoice = (cwd: string) => {
+		const workspace = workspaceFor(cwd);
+		return workspace && `Yes, and allow all edits in ${workspace} this session`;
 	};
 	const closeScratch = () => {
 		if (scratch) rmSync(scratch, { recursive: true, force: true });
@@ -128,6 +143,7 @@ export function installGate(pi: ExtensionAPI, harnessRoot: string): Gate {
 			decided.set(id, "look");
 			return;
 		}
+		if (locked && verdict.level !== "allow") return refuseLocked(`This command was not run, because ${verdict.reasons.join(", and ")}.`);
 		if (allowedCommands.has(command) && sandboxed) {
 			decided.set(id, "workspace");
 			return;
@@ -156,6 +172,7 @@ export function installGate(pi: ExtensionAPI, harnessRoot: string): Gate {
 	}
 
 	async function gateChange(tool: string, input: Record<string, unknown>, ctx: ExtensionContext) {
+		if (locked) return refuseLocked("The file was not touched.");
 		const path = toolPath(String(input.path), ctx.cwd);
 		// Use exactly the path that was checked, so the tool can't read it differently.
 		input.path = path;
@@ -168,13 +185,13 @@ export function installGate(pi: ExtensionAPI, harnessRoot: string): Gate {
 			...(real !== path ? [`This is a link. The real file is ${visible(real)}`] : []),
 			...(warning || inWorkspace ? [] : ["This file is outside the folder we're working in."]),
 		];
-		const allowEdits = `Yes, and allow all edits in ${workspace} this session`;
+		const allowEdits = editsChoice(ctx.cwd);
 		const choice = await ask(
 			ctx,
 			`${warning ? `⚠ Careful: ${warning}\n` : ""}May I ${tool === "edit" ? "edit" : "write"} ${visible(path)}?`,
 			describeChange(tool, input, path),
 			notes,
-			warning ? [NO, NO_BECAUSE, YES] : [YES, ...(inWorkspace ? [allowEdits] : []), NO, NO_BECAUSE],
+			warning ? [NO, NO_BECAUSE, YES] : [YES, ...(inWorkspace && allowEdits ? [allowEdits] : []), NO, NO_BECAUSE],
 		);
 		if (typeof choice !== "string") return choice;
 		if (choice === allowEdits) editsAllowedIn = workspace;
@@ -195,7 +212,9 @@ export function installGate(pi: ExtensionAPI, harnessRoot: string): Gate {
 	}
 
 	async function gateUnknown(tool: string, input: unknown, ctx: ExtensionContext) {
-		if (HARMLESS_TOOLS.has(tool) || allowedOther.has(tool)) return;
+		if (HARMLESS_TOOLS.has(tool)) return;
+		if (locked) return refuseLocked(`The tool "${visible(tool)}" might change something.`);
+		if (allowedOther.has(tool)) return;
 		const preview = visible(JSON.stringify(input, null, 2) ?? "");
 		const choice = await ask(ctx, `May I use the tool "${visible(tool)}"?`, preview, [], [YES, YES_ALWAYS, NO, NO_BECAUSE]);
 		if (typeof choice !== "string") return choice;
@@ -283,6 +302,7 @@ export function installGate(pi: ExtensionAPI, harnessRoot: string): Gate {
 			const title = [
 				`Sandbox: ${sandboxed ? "on" : "not available"}`,
 				"Without asking, I may run read-only commands and read files that aren't private.",
+				...(locked ? ["Plan mode is on, so I can't change anything, whatever is listed here."] : []),
 				...(granted.length ? ["This session you also let me:", ...granted.map((g) => `  ${g}`)] : ["You haven't granted anything else this session."]),
 			].join("\n");
 			const choice = await ctx.ui.select(title, granted.length ? ["Keep it this way", "Take it all back"] : ["Close"]);
@@ -298,6 +318,13 @@ export function installGate(pi: ExtensionAPI, harnessRoot: string): Gate {
 		addRule: (tool, rule) => void rules.set(tool, rule),
 		allow: (what) => void allowedOther.add(what),
 		isAllowed: (what) => allowedOther.has(what),
+		lockChanges: (on) => {
+			locked = on;
+		},
+		editsChoice,
+		allowEdits: (cwd) => {
+			editsAllowedIn = workspaceFor(cwd);
+		},
 		rules: (cwd) =>
 			[
 				"Read-only commands run at once. Other commands, edits, writes, web searches, unknown web addresses and screenshots are shown to the user, who decides. Just call the tool: the harness asks, so never ask for permission in text first.",

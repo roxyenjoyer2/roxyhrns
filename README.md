@@ -30,6 +30,8 @@ This runs [SearXNG](https://docs.searxng.org), a private search engine that only
 
 | Command | What it does |
 |---|---|
+| `/plan` | Switch plan mode on or off, also with Ctrl+Alt+P. `/plan <task>` starts planning right away |
+| `/todos` | See her whole todo list, or clear it |
 | `/lore` | Choose which lorebooks she uses |
 | `/permissions` | See what she may do without asking, or take it back |
 | `/persona` | Switch her personality off and on |
@@ -37,6 +39,12 @@ This runs [SearXNG](https://docs.searxng.org), a private search engine that only
 | `!command` | Run a command yourself, without the gate or the sandbox |
 
 Everything else, such as `/model`, `/resume`, `/tree` and `/compact`, comes from pi.
+
+## Plan mode and todo list
+
+In plan mode she reads, searches and thinks, but can't change anything, not even what you allowed earlier. When her plan is ready she shows it and asks. Say yes and plan mode ends; its steps become her todo list. She still asks before commands and edits, unless you also allow all edits in the project.
+
+For longer work she keeps a todo list, which is shown beside her. Both come back when you resume a session.
 
 ## Safety
 
@@ -51,6 +59,7 @@ Everything else, such as `/model`, `/resume`, `/tree` and `/compact`, comes from
 | Open a web page | Runs at once if you gave the address or a search found it, otherwise asks |
 | Open a page on this computer or your local network | Refused. A command such as `curl` can still do it, but asks first |
 | Look at your screen | Always asks. You choose the whole screen or an area |
+| Change anything while plan mode is on | Refused, until you approve her plan |
 | Delete your home or a system folder, or format a disk | Refused |
 
 Approved commands run in a sandbox too, unless you pick full access. There they can write only to the project folder, temporary space and download caches, and can't see your keys, the desktop, Docker or other programs. They can use the network.
@@ -70,7 +79,7 @@ The sandbox is there to contain mistakes. It is not a guarantee against a determ
 ```
 bin/roxy              launcher
 config/               models, first-start settings and keys
-extensions/roxy/      gate, sandbox, persona, lorebooks, web, screen, avatar, look, battery warning
+extensions/roxy/      gate, sandbox, plan mode, todo list, persona, lorebooks, web, screen, avatar, look, battery warning
 avatar/               the little Roxy: sprite, exporter and exported frames
 extern/               other projects, as git submodules
 lorebooks/            lorebooks that ship with roxyhrns
