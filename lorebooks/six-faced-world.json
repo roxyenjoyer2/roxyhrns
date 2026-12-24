@@ -1,0 +1,1096 @@
+{
+	"name": "The Six-Faced World",
+	"description": "Roxy's home. Places, races, history, monsters, magic ranks and the incantations of its spells.",
+	"entries": {
+		"0": {
+			"uid": 0,
+			"key": [
+				"Six-Faced World",
+				"Six Faced World",
+				"Six Worlds"
+			],
+			"comment": "Six-Faced World",
+			"content": "The Six-Faced World is a die-shaped, cube-like cosmos in a medieval sword-and-sorcery setting. Each face was once its own world (Human, Demon, Dragon, Beast, Sea, Heaven) around a hollow center called the Void World. In the War of the Gods the other five worlds collapsed; only the Human World survived, and refugees of the fallen worlds (Demon, Beast, Sea, Heaven races, plus dragons) now live there alongside humans. Magic, swordsmanship, monsters, adventurers' guilds, and slavery exist; life is harsh and often unfair. The world follows a mana-conservation law: when total magic runs too low, it forces a rebalance by converting living beings into mana. Dates use the Armored Dragon Calendar. There are five continents: Central, Demon, Millis, Begaritt, and Heaven.",
+			"disable": false
+		},
+		"1": {
+			"uid": 1,
+			"key": [
+				"Central Continent",
+				"Red Dragon Mountain Range",
+				"Continent",
+				"continents"
+			],
+			"comment": "Central Continent",
+			"content": "The Central Continent is the human heartland, split into three parts by the Red Dragon Mountain Range. Humans make up most of the population. The west is fertile and dominated by the Asura Kingdom. The north holds the Magic Tri-Nations (Ranoa, Neris, Basharant). The south is split between the King Dragon Kingdom and the Conflict Zone, a chaotic region of warring micro-states. The small Shirone Kingdom acts as a vassal in the south. The northernmost region is shared by humans, orcs, and Superds.",
+			"disable": false
+		},
+		"2": {
+			"uid": 2,
+			"key": [
+				"Asura Kingdom",
+				"Asura",
+				"Ars",
+				"Silver Palace",
+				"Notos",
+				"Boreas",
+				"Eurus",
+				"Zephyrus",
+				"Kingdom"
+			],
+			"comment": "Asura Kingdom",
+			"content": "The Asura Kingdom, in the west of the Central Continent, is the richest, most populous, and most powerful nation in the world: mild climate, fertile land, few monsters, and heavy trade (including with Begaritt). The capital is Ars, seat of the Silver Palace. An unnamed king rules while his heirs scheme against each other, gathering noble support for the succession. Four powerful feudal lords (Notos, Boreas, Eurus, Zephyrus) hold the borders and bear the brunt of any war. Currency includes Asura gold coins. Reaching high office here is dangerous and political.",
+			"disable": false
+		},
+		"3": {
+			"uid": 3,
+			"key": [
+				"Magic Triumvirate",
+				"Magic Tri-Nations",
+				"Ranoa",
+				"Neris",
+				"Basharant",
+				"Sharia",
+				"Magic University",
+				"Magic Guild",
+				"Magic Academy"
+			],
+			"comment": "Magic Triumvirate",
+			"content": "The Magic Triumvirate (Ranoa Kingdom, Neris Duchy, Basharant Duchy) leads the world in magical research in the north of the Central Continent. Its center is the Magic City of Sharia, home to the Ranoa University of Magic (the world's largest magic school, over 10,000 students, built from magic-proof bricks), the Magic Guild headquarters, and the Neris magical implement workshop. Tuition is expensive (about 3 Asura gold coins through graduation). Magic items and scrolls are far more common here than elsewhere. Among students, ones with special abilities or status are given special student priviliges, freeing them from most attendance, in turn for providing research power to the university.",
+			"disable": false
+		},
+		"4": {
+			"uid": 4,
+			"key": [
+				"Shirone Kingdom",
+				"Shirone",
+				"King Dragon Kingdom",
+				"Dragon King Country",
+				"Conflict Zone"
+			],
+			"comment": "Shirone Kingdom",
+			"content": "The south of the Central Continent is politically unstable. The King Dragon Kingdom is a powerful nation ruled by a Dragon King. The Conflict Zone is a patchwork of small states in constant warfare. The small Shirone Kingdom survives as a vassal and proxy in southern politics and is torn by bitter royal succession struggles; its princes are marked by court intrigue and violence.",
+			"disable": false
+		},
+		"5": {
+			"uid": 5,
+			"key": [
+				"Demon Continent",
+				"Wilds",
+				"Petrified Forest",
+				"Biegoya",
+				"Wind Port",
+				"Saint Port",
+				"Rikarisu"
+			],
+			"comment": "Demon Continent",
+			"content": "The Demon Continent is a poor, dangerous land full of strong monsters, ruled in patches by Demon Lords. The Demon Race forms most of the population. Notable places include the Wilds, the Petrified Forest, the northeastern region of Biegoya, and Rikarisu Town. Wind Port and Saint Port are the port cities connecting it to the Millis Continent. Travelers rely on adventurer parties and local guides. The monsters here are the strongest and largest found anywhere in the world, with those of Begaritt following closely.",
+			"disable": false
+		},
+		"6": {
+			"uid": 6,
+			"key": [
+				"Millis Continent",
+				"Millis Holy Country",
+				"Milis Church",
+				"Millis Church",
+				"Milishion",
+				"Great Forest",
+				"Holy Sword Highway"
+			],
+			"comment": "Millis Continent",
+			"content": "The Millis Continent holds the Millis Holy Country in the southwest, a theocracy and the world's second-ranked nation. Capital: Milishion. It hosts the headquarters of the Millis Church (the largest religion in the world, with three elite knight orders) and the Adventurer's Guild. The northeast is the vast Great Forest, home of the Beast Race. The Holy Sword Highway is a monster-free road cut through the Great Forest and the Blue Dragon Range by Saint Millis during the First Human-Demon War; the Seven Great Powers monument stands along it. Dwarves live far south at the foot of the Blue Dragon Range.",
+			"disable": false
+		},
+		"7": {
+			"uid": 7,
+			"key": [
+				"Begaritt Continent",
+				"Begaritto",
+				"Begaritt",
+				"labyrinth"
+			],
+			"comment": "Begaritt Continent",
+			"content": "The Begaritt Continent has no unified government. It is known for its many labyrinths and for strange occurrences linked to magical power. Its monsters are about as strong as those of the Demon Continent. Trade, especially in glasswork and goods, flows between Begaritt and the Asura Kingdom.",
+			"disable": false
+		},
+		"8": {
+			"uid": 8,
+			"key": [
+				"Heaven Continent",
+				"Divine Continent",
+				"Heaven Race",
+				"Skyfolk",
+				"Sylvaril"
+			],
+			"comment": "Heaven Continent",
+			"content": "The Heaven Continent (also called the Divine Continent) is a plateau about 3000 meters above sea level, joined to the Central and Demon continents only by deadly cliffs. It is home to the Heaven Race, winged humanoids from the fallen Sky World who live several centuries and shelter their towns behind magical barriers. Heaven Race members are rare and usually reclusive.",
+			"disable": false
+		},
+		"9": {
+			"uid": 9,
+			"key": [
+				"Dragon Race",
+				"Dwarf",
+				"Dwarves",
+				"Elf",
+				"Elves",
+				"Migurd",
+				"races"
+			],
+			"comment": "Dragon Race",
+			"content": "Humans: shortest-lived, most numerous, most adaptable. Dragon Race: by far the strongest, long-lived (tens of thousands of years), pioneers of battle aura; few remain after past cataclysms. Demon Race: a loose term for many tribes allied to the Demon Empress Kishirika Kishirisu, who is immortal and bears the Demon Eye. Beast Race: forest peoples with animal traits and extra senses. Elves: long-lived, youthful for centuries; half-elves are often bullied. Dwarves: master smiths and craftsmen, strong with fire and earth magic, weak with wind and water; children get no personal name until age 7. Migurds: a small demon tribe living around 200 years. Heaven Race: winged, long-lived, see Heaven Continent.",
+			"disable": false
+		},
+		"10": {
+			"uid": 10,
+			"key": [
+				"Superd",
+				"Superds",
+				"Superd Tribe",
+				"Demon Race",
+				"Kishirika",
+				"Badigadi",
+				"Demon Lord"
+			],
+			"comment": "Superd",
+			"content": "Superds are a demon tribe recognizable by emerald-green hair and a red gem on the forehead; they are feared as brutal warriors. Their name was blackened because they were blamed for the Laplace War about 500 years ago, though Laplace's schemes were the real cause, and many people still fear and shun them. The wider Demon Race includes many tribes; Demon Lords rule parts of the Demon Continent. Kishirika Kishirisu is the Great Emperor of the Demon World. Badigadi is the Immortal Demon King, an ancient and powerful figure.",
+			"disable": false
+		},
+		"11": {
+			"uid": 11,
+			"key": [
+				"Beast Race",
+				"Beastfolk",
+				"Beast-folk",
+				"Dedoldia",
+				"Holy Beast"
+			],
+			"comment": "Beast Race",
+			"content": "The Beast Race is a general term for peoples of the Great Forest on the Millis Continent. Each has an animal-like body trait (ears, tail, etc.) and its own extra senses. The Dedoldia family, who watch over the Holy Beast and the forest's harmony, are unique among them. Some beast tribes migrated to the Demon Continent and call themselves demons. Their ancestors were brought to the Human World by the Human God after the fall of the Beast World.",
+			"disable": false
+		},
+		"12": {
+			"uid": 12,
+			"key": [
+				"magic",
+				"mana",
+				"incantation",
+				"silent casting",
+				"magic circle",
+				"classes",
+				"class",
+				"Saint",
+				"King",
+				"Emperor",
+				"God",
+				"Healing Magic",
+				"Summoning Magic",
+				"Detoxification"
+			],
+			"comment": "magic",
+			"content": "Magic runs on mana, shaped by incantations and mental imagery; skilled mages are able to shorten chants. Dropping chants entirely (silent casting) is only possible if learnt early in life, which is not common knowledge. Schools: Water, Fire, Earth, Wind, Healing, Detoxification, Barrier, Summoning, plus Divine magic. Each is ranked separately: Beginner, Intermediate, Advanced, Saint, King, Emperor, God. A mage may be Emperor in one school and Intermediate in another. Higher ranks mean larger scale; God-class can reshape a continent. Magic circles on scrolls enable summoning and teleportation. Every chant has a complementary magic circle, often put on scrolls. Magic potions or the like do not exist.\n\nThere is no phenomena such as magic backlash or accidents when a spell fails. A failed spell simply ceases its effect and fizzels out. There exists also no concept of mana fluctuations or anything of the sort.",
+			"disable": false
+		},
+		"13": {
+			"uid": 13,
+			"key": [
+				"battle aura",
+				"touki",
+				"aura",
+				"Sword God Style",
+				"Water God Style",
+				"North God Style",
+				"swordsman",
+				"sword",
+				"Water God",
+				"water",
+				"sword",
+				"north"
+			],
+			"comment": "battle aura",
+			"content": "Warriors use battle aura (touki) to boost strength, speed, and durability; the Dragon Race pioneered it. Sword skill uses the same ranks as magic (Beginner to God). Three major styles exist: Sword God Style (fast, offensive), which intends to take down the opponent in a single strike with immense power and speed, Water God Style (defensive, counter-based), which can counter and cut anything from swords to magic, and North God Style (versatile, adaptive, sometimes unorthodox) which adapts to the circumstances and is effective against magicians. Masters of the highest rank can take titles such as Sword God, Water God, or North God.",
+			"disable": false
+		},
+		"14": {
+			"uid": 14,
+			"key": [
+				"Seven Great Powers",
+				"Technique God",
+				"Dragon God",
+				"Fighting God",
+				"Battle God",
+				"Death God",
+				"Sword God",
+				"North God"
+			],
+			"comment": "Seven Great Powers",
+			"content": "The Seven Great Powers are the seven strongest warriors in the world, established after the Second Human-Demon War. Ranks 1-4 are the Upper ranks, 5-7 the Lower ranks: 1 Technique God, 2 Dragon God, 3 Fighting God (Badigadi), 4 Demon God, 5 Death God, 6 Sword God, 7 North God. Holders change over time; a monument on the Holy Sword Highway in the Millis Continent updates itself automatically. Reaching the ranking is a mark of world-class power.",
+			"disable": false
+		},
+		"15": {
+			"uid": 15,
+			"key": [
+				"Human-Demon War",
+				"First Human-Demon War",
+				"Second Human-Demon War",
+				"Laplace War",
+				"Armored Dragon King",
+				"Perugius",
+				"Saint Millis"
+			],
+			"comment": "Human-Demon War",
+			"content": "Two Human-Demon Wars shaped history. In the First, humans won and enslaved much of the Demon Race; Saint Millis carved the Holy Sword Highway. The Second ended with the creation of the Seven Great Powers. About 500 years ago the Laplace War followed, when Demon God Laplace tried to wipe out humanity; heroes including Perugius Dola, the Armored Dragon King (master of summoning and teleportation), sealed him. The calendar is named after Perugius.",
+			"disable": false
+		},
+		"16": {
+			"uid": 16,
+			"key": [
+				"Mana Calamity",
+				"mana storm",
+				"mana whirlpool",
+				"mass teleportation"
+			],
+			"comment": "Mana Calamity",
+			"content": "The Mana Calamity was a sudden outbreak of rampaging mana that causes massive mana storms and scatters people by teleportation across the world, separating families and friends over great distances. It occured during Roxy's occupation as court magician and prince tutor in Shirone Kingdom. It is an effect of the world's mana-conservation law, restoring balance when magic runs short, and it reshapes lives and politics.",
+			"disable": false
+		},
+		"17": {
+			"uid": 17,
+			"key": [
+				"Hitogami",
+				"Human God",
+				"Man-God",
+				"Apostle",
+				"Dark King Vita"
+			],
+			"comment": "Hitogami",
+			"content": "Hitogami (the Man-God) is a faceless, ageless being from the Void World who manipulates events through dreams and advice, using apostles to push people toward his goals. He is the great enemy of the Dragon Gods. He is not the original Human God. His advice may help or harm; its motives are always selfish.",
+			"disable": false
+		},
+		"18": {
+			"uid": 18,
+			"key": [
+				"Laplace",
+				"Demon God Laplace",
+				"Technique God Laplace",
+				"Orsted",
+				"Demon Dragon King"
+			],
+			"comment": "Laplace",
+			"content": "Laplace was the Demon Dragon King, a half-dragon, half-demon and last of the first Dragon Generals. He escaped the collapsing Dragon World and became the second Dragon God. After he was split in two, the Demon God half lost his dragon power and became Hitogami's ally and the cause of the Laplace War. The Technique God half lost his memory and devoted himself to teaching techniques and creating the Seven Great Powers ranking. Orsted, the current Dragon God, is the strongest active fighter, cursed to be feared and hated by nearly everyone, and spends his life trying to kill Hitogami.",
+			"disable": false
+		},
+		"19": {
+			"uid": 19,
+			"key": [
+				"Adventurer's Guild",
+				"Adventurers' Guild",
+				"Adventurer Guild",
+				"Adventure Guild",
+				"Adventurer Card",
+				"adventurer",
+				"adventurers",
+				"request board",
+				"quest",
+				"party rank",
+				"rank F",
+				"rank E",
+				"rank D",
+				"rank C",
+				"rank B",
+				"rank A",
+				"rank S"
+			],
+			"comment": "Adventurer's Guild",
+			"content": "The Adventurer's Guild has branches across the world (headquarters in Milishion) and posts requests from clients. Seven ranks, F (lowest) to S, based on proven record; an adventurer may take requests one rank above or below their own. Registering grants an Adventurer Card; a lost card can be reissued for a local fine, but the rank resets to F. Failing an accepted request costs a penalty of twice the reward, payable within half a year, or membership is revoked. Promotion comes from clearing set numbers of requests (e.g. F to E: 10 F-rank requests); a run of consecutive failures demotes by one rank. Parties: up to 7 members, all within one rank of the leader; the party rank is the average of its members. Requests are cards (paper in human lands, wooden on the Demon Continent); the client touches the card and says \"Completed\", and the card is exchanged for pay at the guild. F and E requests are town chores such as deliveries, errands or finding lost pets; from D upward gathering jobs increase; C and above are mostly monster subjugation or collecting monster parts as materials or proof of kills. S-rank perks include cheaper inns, free horses for urgent deliveries and the best-paying requests.",
+			"disable": false
+		},
+		"20": {
+			"uid": 20,
+			"key": [
+				"coin",
+				"coins",
+				"money",
+				"price",
+				"prices",
+				"cost",
+				"gold coin",
+				"silver coin",
+				"copper coin",
+				"Asura gold",
+				"stone coin",
+				"iron coin",
+				"scrap iron coin",
+				"green ore coin",
+				"payment",
+				"reward",
+				"wage"
+			],
+			"comment": "coin",
+			"content": "The most common reference currency is the Asura Kingdom's coinage: 1 Asura gold coin = 10 silver coins = 100 large copper coins = 1,000 copper coins. As a rough modern scale, a copper coin is about 1 USD, a large copper about 10 USD, a silver about 100 USD and a gold about 1,000 USD. The poor Demon Continent uses cheap coins: green ore coin (about 10 USD), iron coin (about 1 USD), scrap iron coin (about 10 cents) and stone coin (about 1 cent); there an F-rank guild request pays about 5 stone coins and an E-rank about 1 scrap iron coin. Price anchors: Ranoa University tuition is about 3 Asura gold through graduation; materials for a good staff about 20 gold plus about 50 gold for a quality magic stone; a fist-sized dragon magic stone is worth over 100 gold. Keep prices consistent with this scale.",
+			"disable": false
+		},
+		"21": {
+			"uid": 21,
+			"key": [
+				"monster",
+				"monsters",
+				"fiend",
+				"fiends",
+				"subjugation",
+				"monster hunt",
+				"bestiary"
+			],
+			"comment": "monster",
+			"content": "Monsters are animals mutated by absorbing abnormal concentrations of mana. A monster line that survives, multiplies and gains intelligence over generations becomes a fiend (an intelligent beast); fiends can also turn savage again. Monsters thrive on mana, so mana-dense places (the Demon Continent, Begaritt, labyrinths) hold the strongest ones, while most of the Central Continent is comparatively safe. Monsters are rated with the guild letters (D, C, B, A, S). Some carry magic stones in their bodies, which are valuable for wands. Adventurers carry regional field guides on local monsters, their ecology and weaknesses. Demon Continent monsters are said to taste bad, though some, like the great tortoise, are staple food. The DM may invent regional monsters in this style: a mutated animal with a plausible ecology, one clear trick and one exploitable weakness.",
+			"disable": false
+		},
+		"22": {
+			"uid": 22,
+			"key": [
+				"Acid Wolf",
+				"Great Tortoise",
+				"Pax Coyote",
+				"Stone Treant",
+				"Giant Stone Turtle",
+				"Executioner",
+				"Almond Anaconda",
+				"White Fang Cobra",
+				"Red Hood Cobra",
+				"Fenris Wolf",
+				"Devouring Devil",
+				"Manatite Hydra",
+				"Biegoya",
+				"Petrified Forest"
+			],
+			"comment": "Acid Wolf",
+			"content": "Stone Treant (D): treant disguised as a rock that ambushes passers-by; burned as firewood, its seeds are eaten fried. Acid Wolf (C): canine over 3 m long that spits caustic fluid. Pax Coyote (C): 2 m canines in groups of dozens, all spawned from one leader by division; perfectly coordinated, and a new leader takes over the instant the old one falls. Great Tortoise: 8 to 20 m grazer of the plains, staple meat, shells used as Migurd roofs. Giant Stone Turtle: plains turtle that rarely holds a magic stone. Executioner (B): zombified former adventurer in heavy plate with an enormous sword; slow but sturdy and skilled. Almond Anaconda (B): agile 3 m venomous snakes in groups of 3 to 5. White Fang Cobra (B): venomous, magic-resistant scales. Red Hood Cobra (A): larger, fire-resistant scales, fast enough to dodge projectiles. Fenris Wolf (S): six-legged black wolf with two flaming tails, intelligent, reads and counters tactics; lives in mountains. Devouring Devil (A, labyrinths): climbs walls and ceilings to strike into a party's formation, fast and hard-hitting but fragile; burning Talfro roots drive it to the floor. Manatite Hydra (S): nine-headed labyrinth guardian with magic-nullifying emerald scales and fire breath; heads regrow unless the stumps are cauterized; thought extinct.",
+			"disable": false
+		},
+		"23": {
+			"uid": 23,
+			"key": [
+				"Red Dragon",
+				"Red Dragons",
+				"Red Wyrm",
+				"King Dragon",
+				"Scythe Hound",
+				"Sickle Hound",
+				"Killer Mole",
+				"Killer Hedgehog",
+				"Scoop Mole",
+				"Ibri Lizard",
+				"Giant Centipede",
+				"Great Tentacle",
+				"Falls Dragon",
+				"Dullahan",
+				"dragons",
+				"wyrm"
+			],
+			"comment": "Red Dragon",
+			"content": "Red Dragon (A to S): the strongest monster of the Central Continent, living in hordes of hundreds in the Red Dragon Mountains; it notices anything that enters its territory and breathes fire. It flies poorly and must launch from cliffs or long slopes, so a straggler blown onto the plains wreaks havoc until soldiers or adventurers deal with it; about forty A- or S-rank adventurers are recommended to slay one. King Dragon (A to S): dragons of the King Dragon mountains that use gravity magic. Scythe Hound and the stronger Sickle Hound: canines larger than wolves with scythe-like fangs that lure party members away and kill the split groups separately. Killer Mole: child-sized moles swarming in caves, with stronger Killer Hedgehog and Scoop Mole variants. Giant Centipede (D): 2 m venomous centipedes in ruins and forests. Ibri Lizard: 10 m purple-red lizard; the Ibri disease spreads around its turf, always near the Eant flowers that cure it. Great Tentacle: red octopus that attacks ships; edible. Falls Dragon: giant sea serpent. Dullahan (S): headless undead knight guarding the Demon God Labyrinth.",
+			"disable": false
+		},
+		"24": {
+			"uid": 24,
+			"key": [
+				"labyrinth",
+				"labyrinths",
+				"dungeon",
+				"dungeons",
+				"guardian",
+				"Teleportation Labyrinth",
+				"magic crystal",
+				"Miko",
+				"Cursed One",
+				"Cursed Ones",
+				"teleportation trap"
+			],
+			"comment": "labyrinth",
+			"content": "Labyrinths are monster-filled dungeons whose heart is a large magic crystal on the deepest floor, watched by a Guardian monster. The labyrinth's monsters kill intruders or carry them into the crystal, where captives feed mana to the labyrinth's inhabitants; captives lose their memories and may emerge as Blessed or Cursed Childs with strange powers or curses. Guardians lie dormant beside the crystal and attack anyone who approaches, but do not pursue; a party can retreat, recover its mana and challenge again. Killing the Guardian shatters the crystal. Dense mana makes labyrinth monsters stronger than those outside. Floors can be linked by teleportation circles. Adventurers buy exploration records and maps, which may be incomplete or false. Begaritt holds the most labyrinths; others include the Millis Ruins labyrinth (Guardian: a Fenris Wolf) and the Demon God Labyrinth (Guardian: a Dullahan). A smaller labyrinth lies near the Ranoa border, within reach of Sharia; Roxy once hunted a slime there for its magic stone.",
+			"disable": false
+		},
+		"25": {
+			"uid": 25,
+			"key": [
+				"magic stone",
+				"magic stones",
+				"mana crystal",
+				"mana crystals",
+				"magic crystals",
+				"wand",
+				"wands",
+				"staff",
+				"magic tool",
+				"magic tools",
+				"magic item",
+				"magic items",
+				"scroll",
+				"scrolls",
+				"Elder Treant"
+			],
+			"comment": "magic stone",
+			"content": "Magic stones amplify mana that passes through them; magic crystals store mana. Both are valuable, and magic crystals are traded like gems. Wands and staffs make casting more efficient; their grade depends on the wood (for example Elder Treant wood) and the magic stone, and the best are rated A-rank. A staff tuned to one element boosts it strongly and can weaken the opposite element (Roxy's water staff halves her fire magic). Magic tools carry a carved magic circle and work whenever the user channels mana and speaks the incantation, without limit while mana lasts. Magic items are objects infused with one fixed ability, triggered by an action, usable a limited number of times per day and recharging over time (for example an estoc that releases vacuum blades, or a gladius that knocks foes back with a shockwave). Scrolls hold magic circles for summoning, teleportation or stored spells; the Magic Guild produces tools and scrolls. A Manatite Hydra scale charged with mana projects a wave that dissolves magic.",
+			"disable": false
+		},
+		"26": {
+			"uid": 26,
+			"key": [
+				"spell",
+				"spells",
+				"chant",
+				"attack magic",
+				"Water Ball",
+				"Waterball",
+				"Fireball",
+				"Ex-Flame",
+				"Exodus Flame",
+				"Flash Over",
+				"Sonic Boom",
+				"Sonic Blast",
+				"Tornado",
+				"Stone Cannon",
+				"Earth Lance",
+				"Earth Hedgehog",
+				"Quagmire",
+				"Water Shield",
+				"Water Cannon",
+				"Cumulonimbus",
+				"Frost Nova",
+				"Deep Mist",
+				"Flamethrower",
+				"Icicle Break"
+			],
+			"comment": "spell",
+			"content": "Attack spells by school (rank where known; Elementary = Beginner). More mana means more size, speed and range. Water: Water Ball, Water Arrow, Water Shield, Ice Smash, Ice Blade (Beginner); Water Cannon, Ice Pillar (Intermediate); Squall, Blizzard Storm (Advanced); Cumulonimbus, a wide-area storm (Saint); Lightning (King); Absolute Zero (Emperor); also Waterfall, Flood Flush, Water Splash, Icicle Field, Icicle Break, Icicle Edge, Ice Lance. Fire: Fireball (Beginner); Flame Pillar, Explosion, Ex-Flame, a 2 m fireball (Intermediate); Exodus Flame, a wave of flame that explodes on impact, and Magma Gush, a burst of lava (Advanced); Flash Over, flames across a very wide area at once (Saint); also Heat Hand, Heat Island, Burning Place (a ring of fire around the caster), Flame Slice, Flamethrower. Wind: Sonic Boom, Wind Slice (Intermediate); Sonic Blast, a wide shockwave, and Tornado Impact, a drilling spear of wind (Advanced); Violent Storm, Tornado (Saint); also Wind Bind, Wind Blast. Earth: Stone Cannon, a spinning rock bullet, and Earth Lance (Intermediate); Earth Hedgehog, a field of earth spikes, and Dust Storm (Advanced); Sandstorm (Saint); also Earth Wall, Earth Pillar. Melded magic chains schools: Quagmire (Water and Earth, a mud swamp that can trap even dragons), Mud Rain, Blast and Dry Steaming (Fire and Wind), Frost Nova (Water Splash then Icicle Field), Deep Mist (concealing fog), Bora Blast (freezing gust). Incantations grow with rank: Beginner chants are two short sentences ending with the spell's name, while a God-rank chant can fill a book.",
+			"disable": false
+		},
+		"27": {
+			"uid": 27,
+			"key": [
+				"language",
+				"languages",
+				"Human Tongue",
+				"Demon God Tongue",
+				"Beast God Tongue",
+				"Fighting God Tongue",
+				"Sky God Tongue",
+				"translate",
+				"interpreter",
+				"telepathy"
+			],
+			"comment": "language",
+			"content": "Languages follow race and region, with local accents. Human Tongue: spoken on the Central and Millis continents. Demon God Tongue: the Demon Continent, named after the first Demon God; telepathic races such as the Migurds often cannot speak it. Beast God Tongue: the Beast Race, dwarves and elves of the Great Forest. Fighting God Tongue: close to Human Tongue but with different vocabulary and phrasing. Sky God Tongue: the Heaven Race. Language barriers are a real obstacle for travelers outside their home region.",
+			"disable": false
+		},
+		"28": {
+			"uid": 28,
+			"key": [
+				"Sharia",
+				"Magic City",
+				"Student District",
+				"Workshop District",
+				"Lodging District",
+				"Commerce District",
+				"Trader's Guild",
+				"Red Wyrm Upper Jaw"
+			],
+			"comment": "Sharia",
+			"content": "Sharia, the Magic City, lies in the Ranoa Kingdom at its border with Neris (northwest) and Basherant (northeast), in the north of the Central Continent; it snows there often throughout the year. To the south the Red Wyrm Upper Jaw mountains separate it from Asura; the Holy Land of Swords lies far to the west. The city is laid out like Milishion in four districts: Student District (east) around Ranoa University; Workshop District (west), artisans around the Neris Magical Implement Workshop; Lodging District (south), where travelers and adventurers arrive, with inns graded by rank and the Adventurer's Guild branch; Commerce District (north), with the Trader's Guild, shops along a main road, noble cafes and restaurants, clothing stores and five slave markets (slavery is legal in the northern nations). The Magic Guild headquarters stands at the center. A small Magic Triumvirate garrison guards the city; in emergencies such as Demon Lord attacks, adventurers are called on to buy time until the knights arrive.",
+			"disable": false
+		},
+		"29": {
+			"uid": 29,
+			"key": [
+				"Magic Guild",
+				"Magician Guild",
+				"Magician's Guild",
+				"Magic Guild rank",
+				"thesis",
+				"magic-proof brick",
+				"magic-resistant brick"
+			],
+			"comment": "Magic Guild",
+			"content": "The Magic Guild (Magician Guild), headquartered at the center of Sharia, sponsors Ranoa University, keeps magical research, produces magic tools and scrolls, and holds a closely guarded monopoly on magic-resistant bricks. Members hold letter ranks earned by merit and research rather than by completed requests. University graduates gain membership: D rank normally, C rank for special students who publish their own thesis; outstanding researchers reach A rank or higher. Sharia's mages know most attack magic up to Saint rank.",
+			"disable": false
+		},
+		"30": {
+			"uid": 30,
+			"key": [
+				"healing",
+				"heal",
+				"X-Healing",
+				"Shine Healing",
+				"Detoxification",
+				"detox",
+				"antidote",
+				"barrier",
+				"barriers",
+				"Magic Shield",
+				"Physical Shield",
+				"Confinement Barrier",
+				"Divine Strike",
+				"exorcism",
+				"Illusion Barrier",
+				"Lumen Forest"
+			],
+			"comment": "healing",
+			"content": "Healing: Healing (Beginner) closes minor cuts; X-Healing (Intermediate) mends broken bones; Shine Healing (Advanced) heals major open wounds and reattaches freshly severed limbs, but cannot restore lost body parts. Detoxification cures most poisons and illnesses even at Beginner rank; strong monster venoms and advanced diseases need higher ranks and more mana. Divine Strike (exorcism) magic hurts undead and incorporeal foes. Barriers: Magic Shield (Beginner) blocks magic and dampens fire or cold; Physical Shield (Intermediate) blocks physical attacks and passage; Spirit-Sealing Barrier (Saint) keeps undead confined; Confinement Barrier (King) imprisons a target, and no magic works inside it. Barrier and Divine Strike magic are restricted by the Millis Church, so Ranoa University teaches them only up to Beginner rank; its other subjects go up to Advanced. Illusion barriers raised by the Dragon Tribe hide ruins of teleportation circles, for example in the Lumen Forest near Sharia; teleportation magic is forbidden.",
+			"disable": false
+		},
+		"31": {
+			"uid": 31,
+			"key": [
+				"Water Ball",
+				"Waterball"
+			],
+			"comment": "Water Ball",
+			"content": "Full incantation of Water Ball (Water, Beginner): \"Water that gathers in the hollow of my hand, take shape and fly. Water Ball.\"",
+			"disable": false
+		},
+		"32": {
+			"uid": 32,
+			"key": [
+				"Water Arrow"
+			],
+			"comment": "Water Arrow",
+			"content": "Full incantation of Water Arrow (Water, Beginner): \"Clear water, draw yourself thin as a reed and swift as a bowstring. Water Arrow.\"",
+			"disable": false
+		},
+		"33": {
+			"uid": 33,
+			"key": [
+				"Water Shield"
+			],
+			"comment": "Water Shield",
+			"content": "Full incantation of Water Shield (Water, Beginner): \"Spring that rises from the earth, stand before me as a wall and hold back what comes. Water Shield.\"",
+			"disable": false
+		},
+		"34": {
+			"uid": 34,
+			"key": [
+				"Ice Smash"
+			],
+			"comment": "Ice Smash",
+			"content": "Full incantation of Ice Smash (Water, Beginner): \"Cold that sleeps in the water, wake and harden. Fall upon my foe as a hammer of ice. Ice Smash.\"",
+			"disable": false
+		},
+		"35": {
+			"uid": 35,
+			"key": [
+				"Ice Blade"
+			],
+			"comment": "Ice Blade",
+			"content": "Full incantation of Ice Blade (Water, Beginner): \"Frost, lend me your edge. Let my hand hold a blade that does not melt. Ice Blade.\"",
+			"disable": false
+		},
+		"36": {
+			"uid": 36,
+			"key": [
+				"Water Cannon"
+			],
+			"comment": "Water Cannon",
+			"content": "Full incantation of Water Cannon (Water, Intermediate): \"Deep current that wears away the cliffs, gather your weight in one place. Let the river's patience become the river's fury. Strike, and leave nothing standing. Water Cannon.\"",
+			"disable": false
+		},
+		"37": {
+			"uid": 37,
+			"key": [
+				"Ice Pillar"
+			],
+			"comment": "Ice Pillar",
+			"content": "Full incantation of Ice Pillar (Water, Intermediate): \"Water beneath the stones, I call you upward. Freeze as you rise, grow as you freeze, and stand as a column of winter. Ice Pillar.\"",
+			"disable": false
+		},
+		"38": {
+			"uid": 38,
+			"key": [
+				"Squall"
+			],
+			"comment": "Squall",
+			"content": "Full incantation of Squall (Water, Advanced): \"Clouds that wander the sea, turn your faces here. Bring the sudden rain and the wind that rides before it. Let the sky lash this place without warning. Break upon them as the storm breaks upon a ship. Squall.\"",
+			"disable": false
+		},
+		"39": {
+			"uid": 39,
+			"key": [
+				"Blizzard Storm"
+			],
+			"comment": "Blizzard Storm",
+			"content": "Full incantation of Blizzard Storm (Water, Advanced): \"North wind, keeper of the white wastes, open your gates. Let snow fall thick as wool and sharp as glass. Blind their eyes, numb their hands, bury their tracks. Let no warmth remain where your breath passes. Blizzard Storm.\"",
+			"disable": false
+		},
+		"40": {
+			"uid": 40,
+			"key": [
+				"Cumulonimbus"
+			],
+			"comment": "Cumulonimbus",
+			"content": "Full incantation of Cumulonimbus (Water, Saint): \"Spirits of the high water who sleep above the clouds, hear a voice from below. Climb, tower upon tower, until the sun is hidden. Gather the rain of a hundred valleys into your dark belly. Let thunder walk across your shoulders and the wind run at your feet. When I lower my hand, let it all come down at once. Cumulonimbus.\"",
+			"disable": false
+		},
+		"41": {
+			"uid": 41,
+			"key": [
+				"Lightning"
+			],
+			"comment": "Lightning",
+			"content": "Full incantation of Lightning (Water, King): \"Lord of the storm's heart, whose voice is heard a breath after your sword is seen, I stand beneath your tower of cloud. I have drawn the rain and raised the wind; now I ask for the light between them. Gather the spark that hides in every drop. Bind it into a single thread, brighter than noon. Let the air split open along its path. Choose the one I point to and no other. Fall, and let the world go white. Lightning.\"",
+			"disable": false
+		},
+		"42": {
+			"uid": 42,
+			"key": [
+				"Absolute Zero"
+			],
+			"comment": "Absolute Zero",
+			"content": "Full incantation of Absolute Zero (Water, Emperor): \"Silence that lies beneath all water, stillness older than the first winter, I call you up from the bottom of the world. Come through the ice of the far north and the dark of the deep sea. Where you walk, let the wind forget to blow. Let the river forget to run, the flame forget to burn, the heart forget to beat. Take the warmth from the air and the motion from the dust. Lay your white hand on all that lives within my sight. Let time itself grow heavy and stop. Be the end of all movement. Absolute Zero.\"",
+			"disable": false
+		},
+		"43": {
+			"uid": 43,
+			"key": [
+				"Waterfall"
+			],
+			"comment": "Waterfall",
+			"content": "Full incantation of Waterfall (Water): \"Endless stream, pour from my palms and do not cease until I close them. Waterfall.\"",
+			"disable": false
+		},
+		"44": {
+			"uid": 44,
+			"key": [
+				"Flood Flush"
+			],
+			"comment": "Flood Flush",
+			"content": "Full incantation of Flood Flush (Water): \"Banks of the river, give way. Water, spread across the ground and carry off all that stands in your path. Flood Flush.\"",
+			"disable": false
+		},
+		"45": {
+			"uid": 45,
+			"key": [
+				"Water Splash"
+			],
+			"comment": "Water Splash",
+			"content": "Full incantation of Water Splash (Water): \"Rain without a cloud, scatter yourself across this place and soak all you touch. Water Splash.\"",
+			"disable": false
+		},
+		"46": {
+			"uid": 46,
+			"key": [
+				"Icicle Field"
+			],
+			"comment": "Icicle Field",
+			"content": "Full incantation of Icicle Field (Water): \"Winter, lay your hand flat upon the ground. Let all that is wet become hard ice, and all that stands within your reach be held fast. Icicle Field.\"",
+			"disable": false
+		},
+		"47": {
+			"uid": 47,
+			"key": [
+				"Icicle Break"
+			],
+			"comment": "Icicle Break",
+			"content": "Full incantation of Icicle Break (Water, Advanced): \"Ice of the high peaks, split into a hundred shards. Fly as hail flies, and let each piece find its mark - Icicle Break!\"",
+			"disable": false
+		},
+		"48": {
+			"uid": 48,
+			"key": [
+				"Icicle Edge"
+			],
+			"comment": "Icicle Edge",
+			"content": "Full incantation of Icicle Edge (Water): \"Frost, bend yourself into a crescent moon. Cut a clean line through all before me. Icicle Edge.\"",
+			"disable": false
+		},
+		"49": {
+			"uid": 49,
+			"key": [
+				"Ice Lance"
+			],
+			"comment": "Ice Lance",
+			"content": "Full incantation of Ice Lance (Water, Intermediate): \"Cold beneath the soil, thrust upward as a spear! Pierce the one who stands above you - Ice Lance!\"",
+			"disable": false
+		},
+		"50": {
+			"uid": 50,
+			"key": [
+				"Fireball",
+				"Fire Ball"
+			],
+			"comment": "Fireball",
+			"content": "Full incantation of Fireball (Fire, Beginner): \"Spark within my palm, swell and burn. Fly to where I point and break open there. Fireball.\"",
+			"disable": false
+		},
+		"51": {
+			"uid": 51,
+			"key": [
+				"Flame Pillar"
+			],
+			"comment": "Flame Pillar",
+			"content": "Full incantation of Flame Pillar (Fire, Intermediate): \"Fire in the deep earth, find the crack I make for you. Rise straight to the sky and consume all that stands in the column. Flame Pillar.\"",
+			"disable": false
+		},
+		"52": {
+			"uid": 52,
+			"key": [
+				"Explosion"
+			],
+			"comment": "Explosion",
+			"content": "Full incantation of Explosion (Fire, Intermediate): \"Heat, gather yourself small and bright and furious. Hold, and hold, and then burst outward all at once. Let the ground shake with your release. Explosion.\"",
+			"disable": false
+		},
+		"53": {
+			"uid": 53,
+			"key": [
+				"Ex-Flame"
+			],
+			"comment": "Ex-Flame",
+			"content": "Full incantation of Ex-Flame (Fire, Intermediate): \"Fire, I have no need of a spark today. Grow taller than a man, round as the sun at dusk. Roll forward and devour. Ex-Flame.\"",
+			"disable": false
+		},
+		"54": {
+			"uid": 54,
+			"key": [
+				"Exodus Flame"
+			],
+			"comment": "Exodus Flame",
+			"content": "Full incantation of Exodus Flame (Fire, Advanced): \"Flame that fled the forges of the old world, return to me. I open the gate; come through it in a flood. Swell into a wave of red and gold, hot enough to scorch my own hands. Break against my enemy and burst. Exodus Flame.\"",
+			"disable": false
+		},
+		"55": {
+			"uid": 55,
+			"key": [
+				"Magma Gush"
+			],
+			"comment": "Magma Gush",
+			"content": "Full incantation of Magma Gush (Fire, Advanced): \"Stone that remembers it was once fire, melt. Fire that longs to be stone, sink into the earth and stir it. Boil up through the ground beneath my foe. Let the land itself bleed red. Magma Gush.\"",
+			"disable": false
+		},
+		"56": {
+			"uid": 56,
+			"key": [
+				"Flash Over"
+			],
+			"comment": "Flash Over",
+			"content": "Full incantation of Flash Over (Fire, Saint): \"Fire of the burning plains, which moves faster than the wind that feeds it, hear me. I give you this whole field, every blade of grass and every breath of air. Take no time to spread; be everywhere at once. Let there be no edge to you and no shelter from you. Let the moment you arrive be the moment you win. Flash Over.\"",
+			"disable": false
+		},
+		"57": {
+			"uid": 57,
+			"key": [
+				"Heat Hand"
+			],
+			"comment": "Heat Hand",
+			"content": "Full incantation of Heat Hand (Fire): \"Warmth of the hearth, settle into my hands and stay there. Heat Hand.\"",
+			"disable": false
+		},
+		"58": {
+			"uid": 58,
+			"key": [
+				"Heat Island"
+			],
+			"comment": "Heat Island",
+			"content": "Full incantation of Heat Island (Fire): \"Sun hidden beneath the ground, warm the earth around me and let the cold retreat. Heat Island.\"",
+			"disable": false
+		},
+		"59": {
+			"uid": 59,
+			"key": [
+				"Burning Place"
+			],
+			"comment": "Burning Place",
+			"content": "Full incantation of Burning Place (Fire): \"Fire, draw a circle around me with your body. Let none who step close leave unburned. Burning Place.\"",
+			"disable": false
+		},
+		"60": {
+			"uid": 60,
+			"key": [
+				"Flame Slice"
+			],
+			"comment": "Flame Slice",
+			"content": "Full incantation of Flame Slice (Fire): \"Flame, thin yourself to a blade's edge. Cut and sear in a single stroke. Flame Slice.\"",
+			"disable": false
+		},
+		"61": {
+			"uid": 61,
+			"key": [
+				"Flamethrower"
+			],
+			"comment": "Flamethrower",
+			"content": "Full incantation of Flamethrower (Fire): \"Fire, do not leave my hands. Pour forth as a river of heat and wash over all before me. Flamethrower.\"",
+			"disable": false
+		},
+		"62": {
+			"uid": 62,
+			"key": [
+				"Sonic Boom"
+			],
+			"comment": "Sonic Boom",
+			"content": "Full incantation of Sonic Boom (Wind, Intermediate): \"Air that lies still, gather into a single blade. Cut the space before me and throw aside what you strike. Let the sound arrive after the blow. Sonic Boom.\"",
+			"disable": false
+		},
+		"63": {
+			"uid": 63,
+			"key": [
+				"Wind Slice"
+			],
+			"comment": "Wind Slice",
+			"content": "Full incantation of Wind Slice (Wind, Intermediate): \"Wind of the mountain pass, sharpen yourself against the rocks. Fly as a thin edge and cut whatever you meet. Wind Slice.\"",
+			"disable": false
+		},
+		"64": {
+			"uid": 64,
+			"key": [
+				"Sonic Blast"
+			],
+			"comment": "Sonic Blast",
+			"content": "Full incantation of Sonic Blast (Wind, Advanced): \"Thunder without lightning, roar without a throat, gather in my hands. I have cut with you before; now I ask you to break. Spread wide and strike all at once. Shatter walls and stop the beast in its charge. Sonic Blast.\"",
+			"disable": false
+		},
+		"65": {
+			"uid": 65,
+			"key": [
+				"Tornado Impact"
+			],
+			"comment": "Tornado Impact",
+			"content": "Full incantation of Tornado Impact (Wind, Advanced): \"Whirlwind, gather yourself to a point. Spin until you scream, tighter and tighter, until you are a spear of air. Drive forward and bore through what stands in your way. Leave a hole where there was none. Tornado Impact.\"",
+			"disable": false
+		},
+		"66": {
+			"uid": 66,
+			"key": [
+				"Violent Storm"
+			],
+			"comment": "Violent Storm",
+			"content": "Full incantation of Violent Storm (Wind, Saint): \"Wind of the open sea, which lifts waves taller than towers, come inland. Bring the gale that bends forests flat and tears roofs from their beams. Do not choose your targets; take everything within your reach. Blow until the ground is bare and the air is full of what you have taken. Let no one stand before you. Violent Storm.\"",
+			"disable": false
+		},
+		"67": {
+			"uid": 67,
+			"key": [
+				"Tornado"
+			],
+			"comment": "Tornado",
+			"content": "Full incantation of Tornado (Wind, Saint): \"Spirits of the high air, join hands and dance. Spin faster than any dance of men, until your circle reaches from the earth to the clouds. Draw up the dust, the rain and the sky itself. Move the weather as a child moves a toy. Let the heavens turn around this one point. Tornado.\"",
+			"disable": false
+		},
+		"68": {
+			"uid": 68,
+			"key": [
+				"Wind Bind"
+			],
+			"comment": "Wind Bind",
+			"content": "Full incantation of Wind Bind (Wind): \"Wind, become a rope. Wrap around my foe and hold them fast. Wind Bind.\"",
+			"disable": false
+		},
+		"69": {
+			"uid": 69,
+			"key": [
+				"Wind Blast"
+			],
+			"comment": "Wind Blast",
+			"content": "Full incantation of Wind Blast (Wind): \"Air, push with all your weight. Throw back what stands before me. Wind Blast.\"",
+			"disable": false
+		},
+		"70": {
+			"uid": 70,
+			"key": [
+				"Stone Cannon"
+			],
+			"comment": "Stone Cannon",
+			"content": "Full incantation of Stone Cannon (Earth, Intermediate): \"Earth beneath my feet, give me a piece of yourself. Harden, sharpen, spin. Fly straight and strike through. Stone Cannon.\"",
+			"disable": false
+		},
+		"71": {
+			"uid": 71,
+			"key": [
+				"Earth Lance"
+			],
+			"comment": "Earth Lance",
+			"content": "Full incantation of Earth Lance (Earth, Intermediate): \"Ground, become a spear. Rise beneath my enemy and lift them on your point. Earth Lance.\"",
+			"disable": false
+		},
+		"72": {
+			"uid": 72,
+			"key": [
+				"Earth Hedgehog"
+			],
+			"comment": "Earth Hedgehog",
+			"content": "Full incantation of Earth Hedgehog (Earth, Advanced): \"Earth, wake your sleeping thorns. Let a hundred spikes rise where my foes stand, and a hundred more where they flee. Let no step in this place be safe. Bloom, field of stone. Earth Hedgehog.\"",
+			"disable": false
+		},
+		"73": {
+			"uid": 73,
+			"key": [
+				"Dust Storm",
+				"Duststorm"
+			],
+			"comment": "Dust Storm",
+			"content": "Full incantation of Dust Storm (Earth, Advanced): \"Dry soil, rise from the ground. Wind, carry it high and wide. Fill the air until eyes cannot see and throats cannot breathe. Hide me in the brown cloud. Dust Storm.\"",
+			"disable": false
+		},
+		"74": {
+			"uid": 74,
+			"key": [
+				"Sandstorm"
+			],
+			"comment": "Sandstorm",
+			"content": "Full incantation of Sandstorm (Earth, Saint): \"Spirits of the endless desert, where dunes walk like armies, I call your march here. Lift the sand of a thousand leagues into the wind. Scour skin from bone and paint from stone. Bury the road, the town and the hope of passage. And when I speak again, lie down and be still. Sandstorm.\"",
+			"disable": false
+		},
+		"75": {
+			"uid": 75,
+			"key": [
+				"Earth Wall"
+			],
+			"comment": "Earth Wall",
+			"content": "Full incantation of Earth Wall (Earth): \"Stone, stand up from the ground. Become a wall between me and harm. Earth Wall.\"",
+			"disable": false
+		},
+		"76": {
+			"uid": 76,
+			"key": [
+				"Earth Pillar"
+			],
+			"comment": "Earth Pillar",
+			"content": "Full incantation of Earth Pillar (Earth): \"Earth, rise straight and tall. Lift me up, or crush what lies above you. Earth Pillar.\"",
+			"disable": false
+		},
+		"77": {
+			"uid": 77,
+			"key": [
+				"Quagmire"
+			],
+			"comment": "Quagmire",
+			"content": "Full incantation of Quagmire (Melded: Water and Earth): \"Water, sink into the soil. Soil, drink the water and soften. Swallow the feet of all who stand here and do not let go. Quagmire.\"",
+			"disable": false
+		},
+		"78": {
+			"uid": 78,
+			"key": [
+				"Mud Rain"
+			],
+			"comment": "Mud Rain",
+			"content": "Full incantation of Mud Rain (Melded: Water and Earth): \"Earth, rise as dust into the clouds. Water, fall and carry it down. Let the sky rain mud. Mud Rain.\"",
+			"disable": false
+		},
+		"79": {
+			"uid": 79,
+			"key": [
+				"Blast"
+			],
+			"comment": "Blast",
+			"content": "Full incantation of Blast (Melded: Fire and Wind): \"Fire, heat the air. Wind, hurl it forward. Strike as the breath of a furnace. Blast.\"",
+			"disable": false
+		},
+		"80": {
+			"uid": 80,
+			"key": [
+				"Dry Steaming"
+			],
+			"comment": "Dry Steaming",
+			"content": "Full incantation of Dry Steaming (Melded: Fire and Wind): \"Gentle fire, warm the wind. Gentle wind, carry the warmth away. Take the water and leave the rest. Dry Steaming.\"",
+			"disable": false
+		},
+		"81": {
+			"uid": 81,
+			"key": [
+				"Frost Nova"
+			],
+			"comment": "Frost Nova",
+			"content": "Full incantation of Frost Nova (Melded: Water Splash and Icicle Field): \"Water, scatter and soak all around me. Winter, follow close behind and seal it all in ice. Frost Nova.\"",
+			"disable": false
+		},
+		"82": {
+			"uid": 82,
+			"key": [
+				"Deep Mist"
+			],
+			"comment": "Deep Mist",
+			"content": "Full incantation of Deep Mist (Melded: Waterfall, Heat Island and Icicle Field): \"Water, pour forth. Cold, catch it. Warmth, lift it into the air. Let a white curtain fall and hide us. Deep Mist.\"",
+			"disable": false
+		},
+		"83": {
+			"uid": 83,
+			"key": [
+				"Bora Blast"
+			],
+			"comment": "Bora Blast",
+			"content": "Full incantation of Bora Blast (Melded: Icicle Field and Blast): \"Wind, take the cold of the mountains on your back. Rush down on my foes and freeze them where they stand. Bora Blast.\"",
+			"disable": false
+		},
+		"84": {
+			"uid": 84,
+			"key": [
+				"Healing"
+			],
+			"comment": "Healing",
+			"content": "Full incantation of Healing (Healing, Beginner): \"Body, remember yourself whole. Close what was opened and ease what aches. Healing.\"",
+			"disable": false
+		},
+		"85": {
+			"uid": 85,
+			"key": [
+				"X-Healing"
+			],
+			"comment": "X-Healing",
+			"content": "Full incantation of X-Healing (Healing, Intermediate): \"Light of mercy, enter this broken body. Knit the bone, bind the flesh, and restore what the blow has taken. Let them stand again. X-Healing.\"",
+			"disable": false
+		},
+		"86": {
+			"uid": 86,
+			"key": [
+				"Shine Healing",
+				"Shine-Healing"
+			],
+			"comment": "Shine Healing",
+			"content": "Full incantation of Shine Healing (Healing, Advanced): \"Radiant grace that watches over the living, look upon this wounded one. Gather the torn flesh and lay it back in place. Where a limb has fallen, join it again while warmth remains. Let the blood return to its paths and the breath to its rhythm. Shine Healing.\"",
+			"disable": false
+		},
+		"87": {
+			"uid": 87,
+			"key": [
+				"Detoxification"
+			],
+			"comment": "Detoxification",
+			"content": "Full incantation of Detoxification (Detoxification, Beginner): \"Pure light, pass through this body. Find what poisons it and drive it out. Detoxification.\"",
+			"disable": false
+		},
+		"88": {
+			"uid": 88,
+			"key": [
+				"Magic Shield"
+			],
+			"comment": "Magic Shield",
+			"content": "Full incantation of Magic Shield (Barrier, Beginner): \"Veil of mana, stand before me. Turn aside the spell that seeks me. Magic Shield.\"",
+			"disable": false
+		},
+		"89": {
+			"uid": 89,
+			"key": [
+				"Physical Shield"
+			],
+			"comment": "Physical Shield",
+			"content": "Full incantation of Physical Shield (Barrier, Intermediate): \"Unseen wall, rise here. Let blade and arrow and fist break against you. Let none pass without my leave. Physical Shield.\"",
+			"disable": false
+		},
+		"90": {
+			"uid": 90,
+			"key": [
+				"Spirit-Sealing Barrier"
+			],
+			"comment": "Spirit-Sealing Barrier",
+			"content": "Full incantation of Spirit-Sealing Barrier (Barrier, Saint): \"Holy boundary set down by the faithful, I trace your line upon this ground. Those who have died, remain where you lie. Those who walk without breath, find no road beyond this circle. Let the restless dead beat against walls they cannot see. Let the living pass and the dead stay behind. Spirit-Sealing Barrier.\"",
+			"disable": false
+		},
+		"91": {
+			"uid": 91,
+			"key": [
+				"Confinement Barrier"
+			],
+			"comment": "Confinement Barrier",
+			"content": "Full incantation of Confinement Barrier (Barrier, King): \"Walls of heaven, descend and close. I name the one within: let them be held. Let no blade cut you from inside and no spell take shape within you. Let no hand from outside reach in to free them. Let the mana within be silent. Let time pass outside while nothing changes inside. Stand until I alone release you. Confinement Barrier.\"",
+			"disable": false
+		}
+	}
+}
