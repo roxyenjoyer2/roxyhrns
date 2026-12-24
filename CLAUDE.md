@@ -33,7 +33,7 @@ Everything above is the original brief. See README.md for use and layout.
 
 Decisions:
 - It extends pi, as a pi package plus the `bin/roxy` launcher with its own agent folder. Never write to `~/.pi`.
-- The character card is Markdown (`persona/roxy.md`), based on the user's SillyTavern card, as tutor and friend, not romantic.
+- The character card is Markdown (`persona/roxy.md`), based on the user's SillyTavern card, as a close friend and tutor, not romantic.
 - Lorebooks stay in SillyTavern's JSON format and are swappable. They are looked up with a tool, not injected by keyword.
 - Other projects that are used directly go in `extern/` as git submodules.
 
@@ -46,6 +46,6 @@ Safety rules to keep when changing `extensions/roxy`:
 
 Status:
 - [x] Launcher, theme, persona, lorebooks, permission gate, sandbox
-- [ ] Avatar: tiny (about 16-20 columns), from `extern/roxytty/roxyanim.aseprite`, with a new fail animation
+- [x] Avatar: 20x18 pixels, newly drawn in the style of `extern/roxytty/roxyanim.aseprite`, which is too detailed to shrink
 - [ ] Internet search (SearXNG in Docker plus page fetching) and screenshots (`grim`)
 - [ ] Plan mode, todos, subagents

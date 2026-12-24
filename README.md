@@ -21,6 +21,7 @@ Needs: pi, bubblewrap (`bwrap`), and llama-swap on `127.0.0.1:9292`. Models are 
 | `/lore` | Choose which lorebooks she uses |
 | `/permissions` | See what she may do without asking, or take it back |
 | `/persona` | Switch her personality off and on |
+| `/avatar` | Hide or show the little Roxy |
 | `!command` | Run a command yourself, without the gate or the sandbox |
 
 Everything else, such as `/model`, `/resume`, `/tree` and `/compact`, comes from pi.
@@ -45,13 +46,15 @@ The sandbox is there to contain mistakes. It is not a guarantee against a determ
 - **Personality:** `persona/roxy.md`. Changes apply from the next message.
 - **Lorebooks:** put any SillyTavern lorebook, or a character card with one inside, in `~/.local/share/roxyhrns/lorebooks`, then pick it with `/lore`. No conversion needed.
 - **Colours:** `themes/roxy.json`.
+- **Avatar:** edit `avatar/roxy.aseprite`, then run `avatar/build.sh`. The tags are the animations: `idle`, `cast`, `ask`, `success`, `fail` and `sleep`. She needs a terminal of at least 30 rows; below that you get one line of text instead.
 
 ## Layout
 
 ```
 bin/roxy              launcher
 config/               models and first-start settings
-extensions/roxy/      gate, sandbox, persona, lorebooks, look
+extensions/roxy/      gate, sandbox, persona, lorebooks, avatar, look
+avatar/               the little Roxy: sprite, exporter and exported frames
 extern/               other projects, as git submodules
 lorebooks/            lorebooks that ship with roxyhrns
 persona/, themes/     character card and colours

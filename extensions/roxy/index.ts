@@ -1,6 +1,7 @@
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { type ExtensionAPI, getAgentDir } from "@earendil-works/pi-coding-agent";
+import { installAvatar } from "./avatar.ts";
 import { installGate } from "./gate.ts";
 import { installLook } from "./look.ts";
 import { installLore } from "./lore.ts";
@@ -15,5 +16,6 @@ export default function (pi: ExtensionAPI) {
 	installLook(pi);
 	// The launcher keeps pi's folder at <home>/agent. Personal things live beside it.
 	const home = dirname(getAgentDir());
+	installAvatar(pi, join(root, "avatar", "frames.json"), join(home, "avatar-off"));
 	installLore(pi, [join(root, "lorebooks"), join(home, "lorebooks")], join(home, "active-lorebooks.json"));
 }
