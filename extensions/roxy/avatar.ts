@@ -93,7 +93,7 @@ export function installAvatar(pi: ExtensionAPI, framesPath: string, offFile: str
 					const tone = { ask: "warning", success: "success", fail: "error", cast: "accent" } as const;
 					const said = theme.fg(tone[mine.name as keyof typeof tone] ?? "muted", text);
 					if (tui.terminal.rows < MIN_ROWS || width < MIN_COLUMNS) return [truncateToWidth(` ✦ ${said}`, width)];
-					return mine.lines.map((line, i) => (i === 4 ? truncateToWidth(` ${line}  ${said}`, width) : ` ${line}`));
+					return mine.lines.map((line, i, all) => (i === all.length >> 1 ? truncateToWidth(` ${line}  ${said}`, width) : ` ${line}`));
 				},
 				invalidate() {},
 				dispose: () => mine.stop(),

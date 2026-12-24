@@ -46,6 +46,6 @@ Safety rules to keep when changing `extensions/roxy`:
 
 Status:
 - [x] Launcher, theme, persona, lorebooks, permission gate, sandbox
-- [x] Avatar: 20x18 pixels, newly drawn in the style of `extern/roxytty/roxyanim.aseprite`, which is too detailed to shrink
+- [x] Avatar: 24x20 pixels, drawn after the official character sheet, without her robe (black hat, white jacket). `extern/roxytty/roxyanim.aseprite` is too detailed to shrink
 - [ ] Internet search (SearXNG in Docker plus page fetching) and screenshots (`grim`)
 - [ ] Plan mode, todos, subagents

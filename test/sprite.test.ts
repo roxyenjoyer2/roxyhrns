@@ -9,9 +9,9 @@ const drawn = drawSprite(sprite);
 test("the shipped sprite has every animation at one size", () => {
 	for (const name of ["idle", "cast", "ask", "success", "fail", "sleep"]) assert.ok(drawn[name]?.length, name);
 	for (const { lines } of Object.values(drawn).flat()) {
-		assert.equal(lines.length, 9);
+		assert.equal(lines.length, 10);
 		for (const line of lines) {
-			assert.equal(line.replace(/\x1b\[[\d;]*m/g, "").length, 20);
+			assert.equal(line.replace(/\x1b\[[\d;]*m/g, "").length, 24);
 			assert.ok(!line.includes("\x1b") || line.trimEnd().endsWith("\x1b[0m") || /\x1b\[0m *$/.test(line));
 		}
 	}
