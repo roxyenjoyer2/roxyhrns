@@ -36,6 +36,7 @@ Decisions:
 - The character card is Markdown (`persona/roxy.md`), based on the user's SillyTavern card, as a close friend and tutor, not romantic.
 - What changes during a session (plan mode, todo list) goes into messages, not the system prompt or the tool list. Changing those makes llama.cpp read the whole conversation again.
 - Lorebooks stay in SillyTavern's JSON format and are swappable. They are looked up with a tool, not injected by keyword.
+- The chat flows around the avatar (`flow.ts`, `stage.ts`). pi has no setting for that, so `stage.ts` replaces `render` on a few of pi's own objects while she is there and undoes it afterwards. If pi's screen looks different after an update, she gets her own rows instead; `test/stage.test.ts` runs on pi's real screens and shows what changed.
 - Other projects that are used directly go in `extern/` as git submodules.
 
 Safety rules to keep when changing `extensions/roxy`:

@@ -44,7 +44,7 @@ Everything else, such as `/model`, `/resume`, `/tree` and `/compact`, comes from
 
 In plan mode she reads, searches and thinks, but can't change anything, not even what you allowed earlier. When her plan is ready she shows it and asks. Say yes and plan mode ends; its steps become her todo list. She still asks before commands and edits, unless you also allow all edits in the project.
 
-For longer work she keeps a todo list, which is shown beside her. Both come back when you resume a session.
+For longer work she keeps a todo list, which is shown above the prompt. Both come back when you resume a session.
 
 ## Safety
 
@@ -72,7 +72,7 @@ The sandbox is there to contain mistakes. It is not a guarantee against a determ
 - **Lorebooks:** put any SillyTavern lorebook, or a character card with one inside, in `~/.local/share/roxyhrns/lorebooks`, then pick it with `/lore`. No conversion needed.
 - **Colours:** `themes/roxy.json`.
 - **Keys:** `~/.local/share/roxyhrns/agent/keybindings.json`, then `/reload`. Ctrl+Backspace deletes a word; `/hotkeys` lists the rest.
-- **Avatar:** edit `avatar/roxy.aseprite`, then run `avatar/build.sh`. The tags are the animations: `idle`, `cast`, `ask`, `success`, `fail` and `sleep`. She needs a terminal of at least 30 rows; below that you get one line of text instead.
+- **Avatar:** edit `avatar/roxy.aseprite`, then run `avatar/build.sh`. The tags are the animations: `idle`, `cast`, `ask`, `success`, `fail` and `sleep`. She stands at the bottom right, and the chat flows around her. When you scroll up in fullscreen she steps aside until you are back at the end. She needs a terminal of at least 30 rows and 70 columns; below that you get one line of text instead.
 
 ## Layout
 

@@ -1,13 +1,15 @@
-/** The little Roxy above the prompt. She shows what is going on, and says it beside her. */
+/** The little Roxy above the prompt, at the right. She shows what is going on, and says it beside her. */
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
-import { truncateToWidth } from "@earendil-works/pi-tui";
+import { type Component, truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
 import { LOCKED, visible } from "./gate.ts";
 import { drawSprite, Player } from "./sprite.ts";
+import { Stage } from "./stage.ts";
 import type { TodoList } from "./todo.ts";
 
 const MIN_ROWS = 30;
-const MIN_COLUMNS = 50;
+const MIN_COLUMNS = 70;
+const MAX_TODOS = 4;
 const SLEEP_AFTER_MS = 5 * 60_000;
 
 const THINKING = [
@@ -102,22 +104,31 @@ export function installAvatar(pi: ExtensionAPI, framesPath: string, offFile: str
 			const mine = new Player(drawn, "idle", () => tui.requestRender());
 			player = mine;
 			rest();
-			return {
+			const fits = () => tui.terminal.rows >= MIN_ROWS && tui.terminal.columns >= MIN_COLUMNS;
+			const widget: Component & { dispose(): void } = {
 				render(width) {
 					const text = mine.name === "cast" ? doing : SAYS[mine.name];
 					const tone = { ask: "warning", success: "success", fail: "error", cast: "accent" } as const;
 					const said = theme.fg(tone[mine.name as keyof typeof tone] ?? "muted", text);
-					if (tui.terminal.rows < MIN_ROWS || width < MIN_COLUMNS)
-						return [` ✦ ${said}`, ...list.draw(theme, width - 3, 1).map((line) => `   ${line}`)].map((line) => truncateToWidth(line, width));
-					const picture = mine.lines;
-					const todos = list.draw(theme, width, picture.length - 2);
-					const beside = todos.length ? [said, "", ...todos] : [said];
-					const from = todos.length ? (picture.length - beside.length) >> 1 : picture.length >> 1;
-					return picture.map((line, i) => (beside[i - from] ? truncateToWidth(` ${line}  ${beside[i - from]}`, width) : ` ${line}`));
+					const place = fits() ? stage.place() : "soon";
+					if (place === "soon") return [` ✦ ${said}`, ...list.draw(theme, width - 3, 1).map((line) => `   ${line}`)].map((line) => truncateToWidth(line, width));
+
+					const room = stage.room(width);
+					const words = truncateToWidth(said, room - 1);
+					const beside = [...list.draw(theme, room - 1, MAX_TODOS).map((line) => ` ${line}`), " ".repeat(room - visibleWidth(words)) + words];
+					if (place === "here") return stage.mark(beside);
+					// Without the chat around her she needs all of her rows here.
+					const above = mine.lines.length - beside.length;
+					return mine.lines.map((line, i) => `${truncateToWidth(beside[i - above] ?? "", room, "", true)} ${line}`);
 				},
 				invalidate() {},
-				dispose: () => mine.stop(),
+				dispose() {
+					mine.stop();
+					stage.leave();
+				},
 			};
+			const stage = new Stage(tui, widget, visibleWidth(mine.lines[0]), () => (fits() ? mine.lines : undefined));
+			return widget;
 		});
 	}
 
